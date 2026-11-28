@@ -2,207 +2,227 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="clckd" content="c5d367c9c7f19dcbefab66a7c2ec87e8" />
-  <title>PrimeKing Link • Pro Liquid Dashboard</title>
+  <title>PrimeKing Link • iOS Liquid Glass</title>
   <style>
-    :root {
-      --bg: #030406;
-      --glass: rgba(14, 18, 28, 0.78);
-      --border: rgba(0, 240, 255, 0.28);
-      --cyan: #00f0ff;
-      --purple: #a855f7;
-      --green: #22c55e;
-      --red: #f43f5e;
-      --amber: #f59e0b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
-      background: var(--bg);
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(0, 240, 255, 0.14), transparent 35%),
-        radial-gradient(circle at 85% 25%, rgba(168, 85, 247, 0.15), transparent 40%);
-      color: var(--text); min-height: 100vh; padding: 18px 14px 40px;
+      background: #020305;
+      color: #ffffff;
+      min-height: 100vh;
+      padding: 18px 14px 50px;
+      position: relative;
+      overflow-x: hidden;
     }
-    .container { max-width: 640px; margin: 0 auto; }
-    .glass {
-      background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border); border-radius: 20px;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+    /* Liquid Ambient Orbs (pointer-events: none so they never block taps) */
+    .orb {
+      position: fixed; border-radius: 50%; filter: blur(75px);
+      z-index: 0; pointer-events: none; opacity: 0.55;
     }
-    .brand-glow {
-      font-size: 1.4rem; font-weight: 900;
-      background: linear-gradient(90deg, var(--cyan), #c084fc);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    .orb-1 { width: 260px; height: 260px; background: #00d2ff; top: -60px; left: -60px; }
+    .orb-2 { width: 280px; height: 280px; background: #8b5cf6; bottom: 10%; right: -80px; }
+    .orb-3 { width: 200px; height: 200px; background: #10b981; top: 45%; left: 20%; opacity: 0.25; }
+
+    .container { max-width: 600px; margin: 0 auto; position: relative; z-index: 2; }
+
+    /* True iOS Liquid Glass Surface */
+    .liquid-glass {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04));
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-top: 1px solid rgba(255, 255, 255, 0.42);
+      border-left: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 26px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.25);
     }
-    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .pill-btn {
-      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--muted); padding: 7px 13px; border-radius: 999px; font-size: 0.78rem;
-      font-weight: 700; cursor: pointer; text-decoration: none;
+
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding: 4px 2px; }
+    .brand { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.4px; }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff; padding: 8px 14px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 600; text-decoration: none;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
     }
-    .tabs {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-      background: rgba(10, 13, 20, 0.8); padding: 6px; border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 16px;
-    }
-    .tab {
-      padding: 9px 6px; border: none; border-radius: 10px; background: transparent;
-      color: var(--muted); font-weight: 700; font-size: 0.82rem; cursor: pointer;
-    }
-    .tab.active {
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(168, 85, 247, 0.2));
-      color: #fff; border: 1px solid rgba(0, 240, 255, 0.4);
-    }
+    .glass-pill:active { transform: scale(0.96); }
+
+    /* Stats Row */
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
-    .stat-card { padding: 14px 12px; border-radius: 16px; }
-    .stat-label { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; }
-    .stat-val { font-size: 1.45rem; font-weight: 900; color: var(--cyan); margin-top: 4px; }
-    .top-banner {
-      padding: 11px 14px; border-radius: 14px; margin-bottom: 16px;
-      background: linear-gradient(90deg, rgba(0, 240, 255, 0.1), rgba(168, 85, 247, 0.12));
-      border: 1px solid rgba(168, 85, 247, 0.35);
-      display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem;
+    .stat-box { padding: 14px 12px; border-radius: 22px; text-align: center; }
+    .stat-num { font-size: 1.5rem; font-weight: 800; color: #fff; }
+    .stat-lbl { font-size: 0.68rem; color: rgba(255, 255, 255, 0.65); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+
+    /* iOS Segmented Control */
+    .segmented {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 5px; border-radius: 999px; margin-bottom: 16px;
     }
-    .card { padding: 18px; margin-bottom: 16px; }
-    .card h2 { font-size: 1rem; margin-bottom: 12px; color: #fff; }
+    .seg-btn {
+      padding: 10px 6px; border: none; border-radius: 999px;
+      background: transparent; color: rgba(255, 255, 255, 0.7);
+      font-weight: 600; font-size: 0.82rem; cursor: pointer; transition: 0.2s;
+    }
+    .seg-btn.active {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .card { padding: 20px; margin-bottom: 16px; }
+    .card h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; }
+
+    /* Frosted Inputs */
     input, select {
-      width: 100%; padding: 12px; border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(5, 7, 12, 0.9);
+      width: 100%; padding: 13px 14px; border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.35);
       color: #fff; font-size: 0.92rem; margin-bottom: 10px;
     }
-    input:focus, select:focus { outline: none; border-color: var(--cyan); }
+    input::placeholder { color: rgba(255, 255, 255, 0.45); }
+    input:focus, select:focus { outline: none; border-color: rgba(255, 255, 255, 0.65); background: rgba(0, 0, 0, 0.5); }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .btn-neon {
-      width: 100%; padding: 13px; border: none; border-radius: 12px;
-      background: linear-gradient(135deg, var(--cyan), #38bdf8);
-      color: #030406; font-weight: 900; font-size: 0.95rem; cursor: pointer;
+
+    /* Liquid Action Button */
+    .liquid-btn {
+      width: 100%; padding: 14px; border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.14));
+      color: #ffffff; font-weight: 700; font-size: 0.96rem;
+      cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      position: relative; z-index: 5;
     }
-    .chips { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; }
+    .liquid-btn:active { transform: scale(0.98); background: rgba(255, 255, 255, 0.35); }
+    .liquid-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Filter Chips */
+    .chips { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; }
     .chip {
-      padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
-      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--muted); cursor: pointer;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.75); cursor: pointer;
     }
-    .chip.active { background: rgba(0, 240, 255, 0.18); border-color: var(--cyan); color: var(--cyan); }
-    .link-item {
-      background: rgba(6, 8, 14, 0.85); border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px; padding: 14px; margin-top: 10px;
+    .chip.active { background: rgba(255, 255, 255, 0.25); border-color: rgba(255, 255, 255, 0.5); color: #fff; }
+
+    /* Link Cards */
+    .link-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px; padding: 14px; margin-top: 12px;
     }
-    .link-item.paused { opacity: 0.62; border-color: rgba(245, 158, 11, 0.35); }
-    .link-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .badges { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
-    .tag {
-      font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 6px;
-      background: rgba(168, 85, 247, 0.18); color: #d8b4fe;
+    .link-card.paused { opacity: 0.6; }
+    .link-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .badge {
+      display: inline-block; font-size: 0.68rem; font-weight: 700; padding: 3px 8px;
+      border-radius: 999px; background: rgba(255, 255, 255, 0.14); color: #fff; margin-right: 4px;
     }
-    .tag.live { background: rgba(34, 197, 94, 0.16); color: var(--green); }
-    .tag.off { background: rgba(245, 158, 11, 0.18); color: var(--amber); }
-    .tag.exp { background: rgba(244, 63, 94, 0.18); color: var(--red); }
-    .click-pill {
-      background: rgba(0, 240, 255, 0.14); color: var(--cyan);
-      font-size: 0.76rem; font-weight: 800; padding: 4px 9px; border-radius: 999px;
+    .short-url {
+      display: block; color: #7dd3fc; font-size: 0.85rem; font-weight: 600;
+      margin: 8px 0 3px; word-break: break-all; text-decoration: none;
     }
-    .short-href {
-      display: block; color: var(--cyan); font-size: 0.85rem; font-weight: 700;
-      margin: 7px 0 3px; word-break: break-all; text-decoration: none;
+    .dest-url { font-size: 0.74rem; color: rgba(255, 255, 255, 0.5); word-break: break-all; margin-bottom: 10px; }
+    .btn-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .mini-btn {
+      padding: 8px 4px; border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff; font-size: 0.72rem; font-weight: 600; cursor: pointer;
     }
-    .orig-url { font-size: 0.74rem; color: #64748b; word-break: break-all; margin-bottom: 10px; }
-    .actions { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-    .act-btn {
-      padding: 7px 4px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(255, 255, 255, 0.05); color: #e2e8f0;
-      font-size: 0.72rem; font-weight: 700; cursor: pointer;
-    }
-    .act-btn.del { color: var(--red); background: rgba(244, 63, 94, 0.12); }
+    .mini-btn:active { transform: scale(0.95); }
+    .mini-btn.del { background: rgba(244, 63, 94, 0.22); border-color: rgba(244, 63, 94, 0.4); color: #fda4af; }
+
+    /* Modal */
     .modal-bg {
       display: none; position: fixed; inset: 0; z-index: 9999;
-      background: rgba(2, 3, 6, 0.88); backdrop-filter: blur(12px);
+      background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(18px);
       align-items: center; justify-content: center; padding: 18px;
     }
-    .modal-card { max-width: 380px; width: 100%; padding: 24px; text-align: center; }
+    .modal-box { max-width: 370px; width: 100%; padding: 24px; text-align: center; }
   </style>
 </head>
 <body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
   <div class="container">
     <div class="topbar">
-      <div class="brand-glow">👑 PrimeKing Pro</div>
+      <div class="brand">👑 PrimeKing</div>
       <div style="display:flex;gap:8px;">
-        <a class="pill-btn" href="https://t.me/AmazonFlipkartLootAlert" target="_blank">🔥 Loot</a>
-        <a class="pill-btn" href="https://t.me/PrimeMovieHub_Official" target="_blank">🎬 Movies</a>
+        <a class="glass-pill" href="https://t.me/AmazonFlipkartLootAlert" target="_blank">🔥 Loot</a>
+        <a class="glass-pill" href="https://t.me/PrimeMovieHub_Official" target="_blank">🎬 Movies</a>
       </div>
     </div>
 
     <div class="stats-grid">
-      <div class="glass stat-card">
-        <div class="stat-label">Total Links</div>
-        <div class="stat-val" id="statLinks">0</div>
+      <div class="liquid-glass stat-box">
+        <div class="stat-num" id="statLinks">0</div>
+        <div class="stat-lbl">Total Links</div>
       </div>
-      <div class="glass stat-card">
-        <div class="stat-label">Active Links</div>
-        <div class="stat-val" id="statActive" style="color:var(--purple);">0</div>
+      <div class="liquid-glass stat-box">
+        <div class="stat-num" id="statActive">0</div>
+        <div class="stat-lbl">Active</div>
       </div>
-      <div class="glass stat-card">
-        <div class="stat-label">Total Clicks</div>
-        <div class="stat-val" id="statClicks" style="color:var(--green);">0</div>
+      <div class="liquid-glass stat-box">
+        <div class="stat-num" id="statClicks">0</div>
+        <div class="stat-lbl">Total Clicks</div>
       </div>
     </div>
 
-    <div class="top-banner" id="topLinkBox" style="display:none;">
-      <span>🏆 Top Link: <strong id="topLinkTitle" style="color:#fff;"></strong></span>
-      <span style="color:var(--cyan);font-weight:800;" id="topLinkClicks"></span>
-    </div>
-
-    <div class="tabs">
-      <button type="button" class="tab active" id="tabLinks" onclick="switchTab('links')">🔗 Links & Create</button>
-      <button type="button" class="tab" id="tabSettings" onclick="switchTab('settings')">⚡ Live Settings</button>
-      <button type="button" class="tab" id="tabAdvisor" onclick="switchTab('advisor')">📊 Ads Advisor</button>
+    <div class="segmented">
+      <button type="button" class="seg-btn active" id="tabLinks" onclick="window.switchTab('links')">🔗 Links</button>
+      <button type="button" class="seg-btn" id="tabSettings" onclick="window.switchTab('settings')">⚡ Settings</button>
+      <button type="button" class="seg-btn" id="tabAdvisor" onclick="window.switchTab('advisor')">📊 Advisor</button>
     </div>
 
     <!-- TAB 1: CREATE & MANAGE -->
     <div id="viewLinks">
-      <div class="glass card">
-        <h2>➕ Create Smart Short Link</h2>
-        <input type="url" id="targetUrl" placeholder="Destination URL (https://...)" />
+      <div class="liquid-glass card">
+        <h2>Create Short Link</h2>
+        <input type="url" id="targetUrl" placeholder="Paste destination URL (https://...)" />
         <div class="row-2">
-          <input type="text" id="linkTitle" placeholder="Label (e.g. Pushpa 2 HD)" />
-          <input type="text" id="customAlias" placeholder="Custom Alias (e.g. pushpa2)" maxlength="24" />
+          <input type="text" id="linkTitle" placeholder="Label (e.g. Pushpa 2)" />
+          <input type="text" id="customAlias" placeholder="Alias (e.g. pushpa2)" maxlength="24" />
         </div>
         <div class="row-2">
           <select id="linkCategory">
             <option value="Deals">🔥 Loot Deals</option>
-            <option value="Movies">🎬 Movies / Series</option>
-            <option value="General">⚡ General / File</option>
+            <option value="Movies">🎬 Movies</option>
+            <option value="General">⚡ General</option>
           </select>
           <select id="linkExpiry">
             <option value="0">⏳ Expiry: Never</option>
-            <option value="1">⏳ Expire in 1 Hour</option>
-            <option value="24">⏳ Expire in 24 Hours</option>
-            <option value="168">⏳ Expire in 7 Days</option>
+            <option value="1">⏳ 1 Hour</option>
+            <option value="24">⏳ 24 Hours</option>
+            <option value="168">⏳ 7 Days</option>
           </select>
         </div>
-        <button type="button" class="btn-neon" id="createBtn" onclick="createLinkNow()">Create & Copy Short Link</button>
+        <button type="button" class="liquid-btn" id="createBtn" onclick="window.createLinkNow()">Create & Copy Link</button>
       </div>
 
-      <div class="glass card">
-        <h2>📋 Manage Links</h2>
+      <div class="liquid-glass card">
+        <h2>Your Links</h2>
         <div class="chips">
-          <button type="button" class="chip active" onclick="setFilter('ALL', this)">All</button>
-          <button type="button" class="chip" onclick="setFilter('Deals', this)">🔥 Deals</button>
-          <button type="button" class="chip" onclick="setFilter('Movies', this)">🎬 Movies</button>
-          <button type="button" class="chip" onclick="setFilter('General', this)">⚡ General</button>
+          <button type="button" class="chip active" onclick="window.setFilter('ALL', this)">All</button>
+          <button type="button" class="chip" onclick="window.setFilter('Deals', this)">🔥 Deals</button>
+          <button type="button" class="chip" onclick="window.setFilter('Movies', this)">🎬 Movies</button>
+          <button type="button" class="chip" onclick="window.setFilter('General', this)">⚡ General</button>
         </div>
-        <input type="text" id="searchBox" placeholder="Search title, alias, or URL..." oninput="renderLinks()" />
-        <div id="linksContainer"></div>
+        <input type="text" id="searchBox" placeholder="Search links..." oninput="window.renderLinks()" />
+        <div id="linksContainer"><p style="color:rgba(255,255,255,0.55);font-size:0.85rem;text-align:center;padding:14px;">Loading links...</p></div>
       </div>
     </div>
 
     <!-- TAB 2: LIVE SETTINGS -->
     <div id="viewSettings" style="display:none;">
-      <div class="glass card">
-        <h2>⚡ Zero-Code Live Settings</h2>
+      <div class="liquid-glass card">
+        <h2>Live Redirect & Ad Settings</h2>
         <input type="url" id="cfgLoot" placeholder="Loot Channel URL" />
         <input type="url" id="cfgMovie" placeholder="Movie Channel URL" />
         <select id="cfgTimer">
@@ -214,40 +234,40 @@
           <input type="text" id="cfgMonetagSrc" placeholder="Monetag Script URL (optional)" />
           <input type="text" id="cfgMonetagZone" placeholder="Monetag Zone ID (optional)" />
         </div>
-        <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;color:#e2e8f0;margin-bottom:14px;cursor:pointer;">
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;margin-bottom:14px;cursor:pointer;">
           <input type="checkbox" id="cfgMonetagOn" style="width:auto;margin:0;" />
-          Enable Monetag Auto-Ads Across All Pages
+          Enable Monetag Auto-Ads
         </label>
-        <button type="button" class="btn-neon" style="background:linear-gradient(135deg,#22c55e,#16a34a);" onclick="saveSettings()">Save Live Settings ✓</button>
+        <button type="button" class="liquid-btn" id="saveCfgBtn" onclick="window.saveSettingsNow()">Save Settings ✓</button>
       </div>
     </div>
 
     <!-- TAB 3: ADS ADVISOR -->
     <div id="viewAdvisor" style="display:none;">
-      <div class="glass card">
-        <h2>📊 Smart Ads & Revenue Advisor</h2>
-        <select id="advNiche" onchange="calcAdvisor()">
+      <div class="liquid-glass card">
+        <h2>Smart Revenue Advisor</h2>
+        <select id="advNiche" onchange="window.calcAdvisor()">
           <option value="deals">Loot Deals & Affiliate Links</option>
-          <option value="movies">Movies & Telegram File Links</option>
+          <option value="movies">Movies & Telegram Files</option>
         </select>
-        <input type="range" id="advViews" min="500" max="100000" step="500" value="5000" style="width:100%;accent-color:var(--cyan);margin:10px 0;" oninput="calcAdvisor()" />
-        <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--cyan);font-weight:700;margin-bottom:12px;">
+        <input type="range" id="advViews" min="500" max="100000" step="500" value="5000" style="width:100%;margin:10px 0;" oninput="window.calcAdvisor()" />
+        <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:600;margin-bottom:12px;">
           <span>500/day</span>
           <span id="advViewsLabel">5,000 clicks / day</span>
           <span>100K/day</span>
         </div>
-        <div style="background:rgba(0,240,255,0.08);border:1px solid rgba(0,240,255,0.3);border-radius:14px;padding:14px;">
-          <div style="font-size:0.72rem;color:var(--muted);">ESTIMATED MONTHLY REVENUE</div>
-          <div style="font-size:1.6rem;font-weight:900;color:var(--green);margin:4px 0;" id="advEarn">₹4,500 – ₹10,500</div>
-          <div style="font-size:0.8rem;color:#cbd5e1;" id="advTip"></div>
+        <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:18px;padding:16px;">
+          <div style="font-size:0.72rem;opacity:0.7;">ESTIMATED MONTHLY REVENUE</div>
+          <div style="font-size:1.65rem;font-weight:800;margin:4px 0;" id="advEarn">₹4,500 – ₹10,500</div>
+          <div style="font-size:0.8rem;opacity:0.85;" id="advTip"></div>
         </div>
       </div>
     </div>
   </div>
 
   <!-- MODAL -->
-  <div class="modal-bg" id="modalBg" onclick="if(event.target===this) closeModal()">
-    <div class="glass modal-card" id="modalContent"></div>
+  <div class="modal-bg" id="modalBg" onclick="if(event.target===this) window.closeModal()">
+    <div class="liquid-glass modal-box" id="modalContent"></div>
   </div>
 
   <script>
@@ -255,22 +275,22 @@
     let allLinks = [];
     let currentCategory = "ALL";
 
-    function switchTab(tab) {
+    window.switchTab = function(tab) {
       ["links", "settings", "advisor"].forEach(t => {
         document.getElementById("view" + t.charAt(0).toUpperCase() + t.slice(1)).style.display = t === tab ? "block" : "none";
         document.getElementById("tab" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
       });
-      if (tab === "advisor") calcAdvisor();
-    }
+      if (tab === "advisor") window.calcAdvisor();
+    };
 
-    function setFilter(cat, el) {
+    window.setFilter = function(cat, el) {
       currentCategory = cat;
       document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
       el.classList.add("active");
-      renderLinks();
-    }
+      window.renderLinks();
+    };
 
-    async function loadSettings() {
+    window.loadSettings = async function() {
       try {
         const res = await fetch(`${API_URL}/api/settings`);
         const cfg = await res.json();
@@ -281,54 +301,58 @@
         document.getElementById("cfgMonetagZone").value = cfg.monetagZone || "";
         document.getElementById("cfgMonetagOn").checked = !!cfg.monetagEnabled;
       } catch (e) {}
-    }
+    };
 
-    async function saveSettings() {
-      const payload = {
-        lootUrl: document.getElementById("cfgLoot").value.trim(),
-        movieUrl: document.getElementById("cfgMovie").value.trim(),
-        timerSec: Number(document.getElementById("cfgTimer").value) || 5,
-        monetagSrc: document.getElementById("cfgMonetagSrc").value.trim(),
-        monetagZone: document.getElementById("cfgMonetagZone").value.trim(),
-        monetagEnabled: document.getElementById("cfgMonetagOn").checked
-      };
-      const res = await fetch(`${API_URL}/api/settings`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      if (res.ok) alert("✅ Settings saved!");
-    }
+    window.saveSettingsNow = async function() {
+      const btn = document.getElementById("saveCfgBtn");
+      btn.textContent = "Saving...";
+      btn.disabled = true;
+      try {
+        const payload = {
+          lootUrl: document.getElementById("cfgLoot").value.trim(),
+          movieUrl: document.getElementById("cfgMovie").value.trim(),
+          timerSec: Number(document.getElementById("cfgTimer").value) || 5,
+          monetagSrc: document.getElementById("cfgMonetagSrc").value.trim(),
+          monetagZone: document.getElementById("cfgMonetagZone").value.trim(),
+          monetagEnabled: document.getElementById("cfgMonetagOn").checked
+        };
+        const res = await fetch(`${API_URL}/api/settings`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) alert("✅ Settings saved!");
+        else alert("Error saving settings (" + res.status + ")");
+      } catch (e) {
+        alert("Network error: " + e.message);
+      } finally {
+        btn.textContent = "Save Settings ✓";
+        btn.disabled = false;
+      }
+    };
 
-    async function loadDashboard() {
+    window.loadDashboard = async function() {
       try {
         const res = await fetch(`${API_URL}/api/list`);
         if (!res.ok) {
           document.getElementById("linksContainer").innerHTML =
-            `<p style="color:var(--red);font-size:0.85rem;text-align:center;padding:18px;">Worker Error (${res.status}): Make sure KV PRIMEKING_LINKS is bound.</p>`;
+            `<p style="color:#fda4af;font-size:0.84rem;text-align:center;padding:14px;">Worker Error (${res.status}). Check KV Binding PRIMEKING_LINKS.</p>`;
           return;
         }
         const data = await res.json();
-        document.getElementById("statLinks").textContent = data.totalLinks;
-        document.getElementById("statActive").textContent = data.activeLinks;
-        document.getElementById("statClicks").textContent = data.totalClicks;
-
-        if (data.topLink && data.topLink.clicks > 0) {
-          document.getElementById("topLinkBox").style.display = "flex";
-          document.getElementById("topLinkTitle").textContent = data.topLink.title;
-          document.getElementById("topLinkClicks").textContent = `👆 ${data.topLink.clicks} clicks`;
-        }
-
+        document.getElementById("statLinks").textContent = data.totalLinks || 0;
+        document.getElementById("statActive").textContent = data.activeLinks || 0;
+        document.getElementById("statClicks").textContent = data.totalClicks || 0;
         allLinks = data.links || [];
-        renderLinks();
-        await loadSettings();
+        window.renderLinks();
+        await window.loadSettings();
       } catch (e) {
         document.getElementById("linksContainer").innerHTML =
-          `<p style="color:var(--red);font-size:0.85rem;text-align:center;padding:18px;">Cannot reach Worker API. Deploy updated worker.js first.</p>`;
+          `<p style="color:#fda4af;font-size:0.84rem;text-align:center;padding:14px;">Cannot connect to Worker API.</p>`;
       }
-    }
+    };
 
-    async function createLinkNow() {
+    window.createLinkNow = async function() {
       const target = document.getElementById("targetUrl").value.trim();
       const title = document.getElementById("linkTitle").value.trim();
       const alias = document.getElementById("customAlias").value.trim();
@@ -336,8 +360,12 @@
       const expiresInHours = document.getElementById("linkExpiry").value;
       const btn = document.getElementById("createBtn");
 
-      if (!target || !target.startsWith("http")) return alert("Enter a valid URL (https://...)");
-      btn.textContent = "Generating...";
+      if (!target || !target.startsWith("http")) {
+        alert("Please paste a valid URL starting with http:// or https://");
+        return;
+      }
+
+      btn.textContent = "Creating...";
       btn.disabled = true;
 
       try {
@@ -347,44 +375,48 @@
           body: JSON.stringify({ target, alias, title, category, expiresInHours })
         });
         const data = await res.json();
-        if (data.error) return alert(data.error);
-
+        if (data.error) {
+          alert(data.error);
+          return;
+        }
         const shortUrl = `${window.location.origin}/step1.html?id=${data.id}`;
         if (navigator.clipboard) navigator.clipboard.writeText(shortUrl).catch(() => {});
-        alert(`✅ Short Link Created & Copied:\n${shortUrl}`);
+        alert("✅ Short Link Created & Copied:\n\n" + shortUrl);
         document.getElementById("targetUrl").value = "";
         document.getElementById("linkTitle").value = "";
         document.getElementById("customAlias").value = "";
-        await loadDashboard();
+        await window.loadDashboard();
+      } catch (e) {
+        alert("Failed to create link: " + e.message);
       } finally {
-        btn.textContent = "Create & Copy Short Link";
+        btn.textContent = "Create & Copy Link";
         btn.disabled = false;
       }
-    }
+    };
 
-    async function toggleActive(id, currentState) {
+    window.toggleActive = async function(id, currentState) {
       await fetch(`${API_URL}/api/update`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id, active: !currentState })
       });
-      await loadDashboard();
-    }
+      await window.loadDashboard();
+    };
 
-    function openEditModal(id) {
+    window.openEditModal = function(id) {
       const item = allLinks.find(x => x.id === id);
       if (!item) return;
       document.getElementById("modalContent").innerHTML = `
-        <h3 style="color:var(--cyan);margin-bottom:12px;">✏️ Edit ${item.id}</h3>
+        <h3 style="margin-bottom:14px;">Edit ${item.id}</h3>
         <input type="text" id="editTitle" value="${item.title}" placeholder="Title" />
         <input type="url" id="editUrl" value="${item.url}" placeholder="Destination URL" />
-        <button type="button" class="btn-neon" onclick="saveEdit('${item.id}')">Save Changes</button>
-        <button type="button" class="pill-btn" style="margin-top:10px;width:100%;" onclick="closeModal()">Cancel</button>
+        <button type="button" class="liquid-btn" onclick="window.saveEdit('${item.id}')">Save Changes</button>
+        <button type="button" class="glass-pill" style="margin-top:12px;width:100%;justify-content:center;" onclick="window.closeModal()">Cancel</button>
       `;
       document.getElementById("modalBg").style.display = "flex";
-    }
+    };
 
-    async function saveEdit(id) {
+    window.saveEdit = async function(id) {
       const title = document.getElementById("editTitle").value.trim();
       const url = document.getElementById("editUrl").value.trim();
       await fetch(`${API_URL}/api/update`, {
@@ -392,31 +424,12 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id, title, url })
       });
-      closeModal();
-      await loadDashboard();
-    }
+      window.closeModal();
+      await window.loadDashboard();
+    };
 
-    function showQR(shortUrl, title) {
-      const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&bgcolor=0e1017&color=00f0ff&data=${encodeURIComponent(shortUrl)}`;
+    window.showQR = function(shortUrl, title) {
+      const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&bgcolor=0b0e17&color=ffffff&data=${encodeURIComponent(shortUrl)}`;
       document.getElementById("modalContent").innerHTML = `
-        <h3 style="color:var(--cyan);margin-bottom:6px;">📱 QR Code</h3>
-        <p style="font-size:0.8rem;color:var(--muted);margin-bottom:14px;">${title}</p>
-        <img src="${qrApi}" alt="QR Code" style="border-radius:14px;border:1px solid var(--cyan);padding:8px;background:#0e1017;" />
-        <div style="font-size:0.75rem;color:var(--cyan);margin:10px 0;word-break:break-all;">${shortUrl}</div>
-        <button type="button" class="btn-neon" onclick="closeModal()">Done</button>
-      `;
-      document.getElementById("modalBg").style.display = "flex";
-    }
-
-    function closeModal() { document.getElementById("modalBg").style.display = "none"; }
-
-    async function deleteLink(id) {
-      if (!confirm(`Delete link ${id} permanently?`)) return;
-      await fetch(`${API_URL}/api/delete?id=${encodeURIComponent(id)}`, {
-        method: "DELETE"
-      });
-      await loadDashboard();
-    }
-
-    function shareWhatsApp(shortUrl, title) {
-      const msg = `🔥 *${title}*\n👉 Open Link: ${shortUrl}\n\n⚡ Join Telegram for more: https://t.me/Amazon
+        <h3 style="margin-bottom:6px;">QR Code</h3>
+        <p style="font-size:0.8rem;opacity:0.7;margin-bottom:14px;">${title}</p
