@@ -5,72 +5,134 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Step 2 of 2 • PrimeKing Link</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    :root { --cyan:#00f0ff; --purple:#a855f7; --green:#22c55e; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; }
     body {
-      background: #030406;
-      background-image: radial-gradient(circle at 80% 20%, rgba(34, 197, 94, 0.14), transparent 40%),
-                        radial-gradient(circle at 20% 80%, rgba(0, 240, 255, 0.14), transparent 40%);
-      color: #f8fafc; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px;
+      background:#030406; color:#f8fafc; min-height:100vh; padding:16px 14px 50px;
+      background-image:radial-gradient(circle at 80% 15%,rgba(34,197,94,.13),transparent 35%),
+                       radial-gradient(circle at 15% 40%,rgba(0,240,255,.12),transparent 40%);
+      line-height:1.65;
     }
+    .wrap { max-width:640px; margin:0 auto; }
     .glass {
-      max-width: 440px; width: 100%; text-align: center;
-      background: rgba(14, 18, 28, 0.72); backdrop-filter: blur(20px);
-      border: 1px solid rgba(34, 197, 94, 0.32); border-radius: 24px; padding: 30px 22px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+      background:rgba(14,18,28,.78); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+      border:1px solid rgba(34,197,94,.3); border-radius:20px; padding:22px 18px; margin-bottom:16px;
+      box-shadow:0 12px 32px rgba(0,0,0,.6);
     }
+    .center { text-align:center; }
     .badge {
-      display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.8px;
-      padding: 5px 12px; border-radius: 999px;
-      background: rgba(34, 197, 94, 0.15); color: #22c55e; margin-bottom: 12px;
+      display:inline-block; font-size:.72rem; font-weight:800; letter-spacing:.8px;
+      padding:5px 12px; border-radius:999px; background:rgba(34,197,94,.15); color:var(--green); margin-bottom:10px;
     }
-    h2 {
-      font-size: 1.45rem; font-weight: 900;
-      background: linear-gradient(90deg, #00f0ff, #22c55e);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px;
+    .brand {
+      font-size:1.45rem; font-weight:900;
+      background:linear-gradient(90deg,var(--cyan),var(--green));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:6px;
     }
-    p.sub { color: #94a3b8; font-size: 0.88rem; margin-bottom: 18px; }
     .ring {
-      width: 82px; height: 82px; border-radius: 50%; margin: 16px auto;
-      border: 3px solid #22c55e; display: flex; align-items: center; justify-content: center;
-      font-size: 1.8rem; font-weight: 900; color: #22c55e;
-      box-shadow: 0 0 24px rgba(34, 197, 94, 0.25);
+      width:74px; height:74px; border-radius:50%; margin:14px auto;
+      border:3px solid var(--green); display:flex; align-items:center; justify-content:center;
+      font-size:1.7rem; font-weight:900; color:var(--green);
+      box-shadow:0 0 22px rgba(34,197,94,.25);
     }
-    input {
-      width: 100%; padding: 12px; border-radius: 12px; margin-bottom: 10px;
-      border: 1px solid rgba(0, 240, 255, 0.4); background: rgba(5, 7, 12, 0.9);
-      color: #fff; font-size: 0.92rem; text-align: center;
+    .scroll-hint { font-size:.86rem; color:#86efac; font-weight:700; display:none; margin-top:6px; }
+
+    /* Channel Banner Card */
+    .tg-banner {
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:15px 16px; border-radius:16px; text-decoration:none; color:#fff; margin:16px 0;
+      background:linear-gradient(135deg,#0c1220,#161c2e);
+      border:1px solid rgba(0,240,255,.4); box-shadow:0 6px 24px rgba(0,0,0,.5);
     }
+    .tg-banner.purple { border-color:rgba(168,85,247,.5); background:linear-gradient(135deg,#130d21,#1d1433); }
+    .tg-tag {
+      display:inline-block; font-size:.66rem; font-weight:800; letter-spacing:.6px;
+      padding:2px 8px; border-radius:6px; background:rgba(0,240,255,.16); color:var(--cyan); margin-bottom:4px;
+    }
+    .tg-banner.purple .tg-tag { background:rgba(168,85,247,.22); color:#d8b4fe; }
+    .tg-title { font-size:.94rem; font-weight:800; line-height:1.3; }
+    .tg-sub { font-size:.76rem; color:var(--muted); margin-top:2px; }
+    .tg-cta {
+      background:var(--cyan); color:#030406; font-weight:900; font-size:.78rem;
+      padding:9px 13px; border-radius:10px; white-space:nowrap;
+    }
+    .tg-banner.purple .tg-cta { background:var(--purple); color:#fff; }
+
+    /* Article Styling */
+    .article h1 { font-size:1.3rem; color:#fff; margin-bottom:10px; line-height:1.35; }
+    .article h3 { font-size:1.02rem; color:var(--green); margin:18px 0 8px; }
+    .article p { font-size:.9rem; color:#cbd5e1; margin-bottom:12px; }
+    .article ul { padding-left:18px; margin-bottom:14px; color:#cbd5e1; font-size:.9rem; }
+    .article li { margin-bottom:7px; }
+
     .btn {
-      width: 100%; padding: 14px; border: none; border-radius: 14px;
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #030406; font-weight: 900; font-size: 0.98rem; cursor: pointer; margin-top: 10px;
+      width:100%; padding:15px; border:none; border-radius:14px;
+      background:linear-gradient(135deg,var(--green),#16a34a);
+      color:#030406; font-weight:900; font-size:1rem; cursor:pointer; margin-top:8px;
     }
-    .btn:disabled { background: rgba(255, 255, 255, 0.08); color: #64748b; cursor: not-allowed; }
-    .tg-row { display: flex; gap: 8px; margin-top: 16px; }
-    .tg-pill {
-      flex: 1; padding: 10px 8px; border-radius: 12px; text-decoration: none;
-      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #e2e8f0; font-size: 0.78rem; font-weight: 700;
-    }
+    .btn:disabled { background:rgba(255,255,255,.08); color:#64748b; cursor:not-allowed; }
   </style>
 </head>
 <body>
-  <div class="glass">
-    <span class="badge">STEP 2 OF 2 • FINAL UNLOCK</span>
-    <h2>👑 PrimeKing Link</h2>
-    <p class="sub" id="statusText">Preparing your destination link...</p>
-
-    <div id="pwBox" style="display:none;margin:14px 0;">
-      <input type="password" id="visitorPw" placeholder="Enter Link Password" />
-      <button type="button" class="btn" onclick="submitPassword()">Unlock Protected Link 🔓</button>
+  <div class="wrap">
+    <!-- TOP TIMER CARD -->
+    <div class="glass center">
+      <span class="badge">STEP 2 OF 2 • FINAL UNLOCK</span>
+      <div class="brand">👑 PrimeKing Link</div>
+      <p style="color:var(--muted);font-size:.86rem;" id="statusText">Generating your final destination link...</p>
+      <div class="ring" id="timerRing">5</div>
+      <div class="scroll-hint" id="scrollHint">🚀 Link Ready! Scroll to the bottom to open your link ↓</div>
     </div>
 
-    <div class="ring" id="timerRing">5</div>
-    <button type="button" id="finalBtn" class="btn" disabled>Please wait...</button>
+    <!-- CHANNEL BANNER 1 (MOVIES) -->
+    <a class="tg-banner purple movie-link" href="https://t.me/PrimeMovieHub_Official" target="_blank" rel="noopener">
+      <div>
+        <span class="tg-tag">🎬 OFFICIAL CHANNEL</span>
+        <div class="tg-title">New Movies, Web Series & 4K Prints Daily</div>
+        <div class="tg-sub">Join @PrimeMovieHub_Official for Instant Uploads</div>
+      </div>
+      <div class="tg-cta">Join Channel →</div>
+    </a>
 
-    <div class="tg-row">
-      <a class="tg-pill" href="https://t.me/AmazonFlipkartLootAlert" target="_blank" rel="noopener">🔥 Loot Alerts</a>
-      <a class="tg-pill" href="https://t.me/PrimeMovieHub_Official" target="_blank" rel="noopener">🎬 PrimeMovieHub</a>
+    <!-- BIG ARTICLE 2 -->
+    <article class="glass article">
+      <h1>7 Proven Ways to Boost Android Speed, Battery & Download Performance</h1>
+      <p>
+        Over time, even fast smartphones start feeling sluggish because of cached files, background sync services, and cluttered storage. You don't need heavy "booster" apps to restore smooth performance—a few built-in Android settings can make your phone noticeably faster while extending daily battery life.
+      </p>
+
+      <h3>1. Free Up At Least 15% of Internal Storage</h3>
+      <p>
+        Flash storage slows down significantly when it is more than 85% full. Clearing old Telegram media caches, duplicate downloads, and unused screen recordings gives your operating system room to manage temporary files smoothly.
+      </p>
+
+      <h3>2. Speed Up Downloads & Streaming Stability</h3>
+      <ul>
+        <li><strong>Use Private DNS:</strong> Setting your Android Private DNS to <code>dns.google</code> or <code>one.one.one.one</code> often speeds up page lookups and reduces connection timeouts.</li>
+        <li><strong>Disable Background Data for Heavy Apps:</strong> Restrict background data on apps you rarely open so your full bandwidth stays available for active downloads and streaming.</li>
+        <li><strong>Clear Browser Cache Monthly:</strong> Removing stale site data in Chrome keeps web pages loading snappily without deleting your saved bookmarks.</li>
+      </ul>
+
+      <!-- CHANNEL BANNER 2 (LOOT DEALS) -->
+      <a class="tg-banner loot-link" href="https://t.me/AmazonFlipkartLootAlert" target="_blank" rel="noopener">
+        <div>
+          <span class="tg-tag">⚡ FLASH STEALS</span>
+          <div class="tg-title">Don't Miss Today's ₹1 & ₹99 Gadget Drops!</div>
+          <div class="tg-sub">Real-Time Alerts • @AmazonFlipkartLootAlert</div>
+        </div>
+        <div class="tg-cta">Grab Deals →</div>
+      </a>
+
+      <h3>3. Protect Long-Term Battery Health</h3>
+      <p>
+        Lithium-ion batteries degrade fastest when kept at 100% overnight or drained to 0% repeatedly. Keeping your daily charge roughly between 20% and 85%, using dark mode on OLED displays, and lowering screen timeout to 30 seconds can easily add hours of screen-on time every day.
+      </p>
+    </article>
+
+    <!-- BOTTOM FINAL UNLOCK CARD -->
+    <div class="glass center">
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:8px;" id="bottomHint">Your destination link is loading...</p>
+      <button type="button" id="finalBtn" class="btn" disabled>Please wait...</button>
     </div>
   </div>
 
@@ -80,50 +142,19 @@
     const ring = document.getElementById("timerRing");
     const btn = document.getElementById("finalBtn");
     const statusText = document.getElementById("statusText");
+    const scrollHint = document.getElementById("scrollHint");
+    const bottomHint = document.getElementById("bottomHint");
     let destinationUrl = "";
     let timerDone = false;
 
-    async function fetchDestination(pw = "") {
-      const res = await fetch(`${API_URL}/api/get?id=${encodeURIComponent(id)}&pw=${encodeURIComponent(pw)}`);
-      const data = await res.json();
-
-      if (data.error) {
-        statusText.textContent = "❌ " + data.error;
-        ring.style.display = "none";
-        btn.style.display = "none";
-        return false;
-      }
-
-      if (data.protected) {
-        statusText.textContent = `🔒 "${data.title}" is password-protected.`;
-        ring.style.display = "none";
-        btn.style.display = "none";
-        document.getElementById("pwBox").style.display = "block";
-        return false;
-      }
-
-      destinationUrl = data.url;
-      document.getElementById("pwBox").style.display = "none";
-      if (timerDone) enableFinalButton();
-      return true;
-    }
-
     function enableFinalButton() {
-      ring.style.display = "flex";
       ring.textContent = "🚀";
-      btn.style.display = "block";
+      statusText.textContent = "✅ Link unlocked!";
+      scrollHint.style.display = "block";
+      bottomHint.textContent = "✅ Ready! Tap below to open your link.";
       btn.disabled = false;
-      btn.textContent = "Open Destination Link →";
-      statusText.textContent = "✅ Link unlocked! Tap below to open.";
+      btn.textContent = "🚀 Open Destination Link →";
       btn.onclick = () => { window.location.href = destinationUrl; };
-    }
-
-    async function submitPassword() {
-      const pw = document.getElementById("visitorPw").value.trim();
-      if (!pw) return alert("Enter password");
-      timerDone = true;
-      const ok = await fetchDestination(pw);
-      if (!ok) alert("Incorrect password!");
     }
 
     async function initStep2() {
@@ -138,12 +169,32 @@
         if (sRes.ok) {
           const cfg = await sRes.json();
           if (cfg.timerSec) sec = Number(cfg.timerSec);
+          if (cfg.lootUrl) document.querySelectorAll(".loot-link").forEach(a => a.href = cfg.lootUrl);
+          if (cfg.movieUrl) document.querySelectorAll(".movie-link").forEach(a => a.href = cfg.movieUrl);
         }
       } catch (e) {}
 
+      // Fetch real destination URL & count click
+      try {
+        const res = await fetch(`${API_URL}/api/get?id=${encodeURIComponent(id)}`);
+        const data = await res.json();
+        if (data.error || !data.url) {
+          statusText.textContent = "❌ " + (data.error || "Link not found.");
+          bottomHint.textContent = statusText.textContent;
+          ring.style.display = "none";
+          btn.style.display = "none";
+          return;
+        }
+        destinationUrl = data.url;
+      } catch (e) {
+        statusText.textContent = "❌ Error loading destination link.";
+        ring.style.display = "none";
+        btn.style.display = "none";
+        return;
+      }
+
       ring.textContent = sec;
       btn.textContent = `Please wait ${sec}s...`;
-      await fetchDestination();
 
       const timer = setInterval(() => {
         sec--;
