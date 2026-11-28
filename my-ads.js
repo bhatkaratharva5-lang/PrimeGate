@@ -14,6 +14,7 @@
     if (res.ok) cfg = await res.json();
   } catch (e) {}
 
+  // 1. If Monetag is enabled in your Dashboard, inject Monetag script automatically
   if (cfg.monetagEnabled && cfg.monetagSrc) {
     const s = document.createElement("script");
     s.src = cfg.monetagSrc;
@@ -24,24 +25,25 @@
     return;
   }
 
+  // 2. Otherwise show your ONE Full-Screen Telegram Banner (once per session)
   if (!sessionStorage.getItem("primeking_fullscreen_shown")) {
     sessionStorage.setItem("primeking_fullscreen_shown", "1");
 
     const overlay = document.createElement("div");
     overlay.style.cssText = `
       position:fixed;inset:0;z-index:99999;
-      background:rgba(3,4,6,0.92);backdrop-filter:blur(14px);
+      background:rgba(5,5,8,0.92);backdrop-filter:blur(12px);
       display:flex;align-items:center;justify-content:center;padding:20px;
       font-family:system-ui,-apple-system,sans-serif;
     `;
 
     overlay.innerHTML = `
       <div style="
-        position:relative;width:100%;max-width:410px;
-        background:linear-gradient(160deg,#0f1420,#080b12);
-        border:1px solid rgba(0,240,255,0.4);border-radius:24px;
+        position:relative;width:100%;max-width:420px;
+        background:linear-gradient(160deg,#0f1420,#090c12);
+        border:1px solid rgba(0,240,255,0.4);border-radius:22px;
         padding:28px 22px;text-align:center;color:#fff;
-        box-shadow:0 0 40px rgba(0,240,255,0.18);
+        box-shadow:0 0 40px rgba(0,240,255,0.15);
       ">
         <button id="close-fs-ad" style="
           position:absolute;top:14px;right:14px;
@@ -58,13 +60,13 @@
           Join Our Official Telegram Channels 🚀
         </h2>
 
-        <p style="font-size:0.88rem;color:#94a3b8;line-height:1.45;margin:0 0 20px;">
+        <p style="font-size:0.88rem;color:#9ca3af;line-height:1.45;margin:0 0 20px;">
           Get instant Amazon & Flipkart price bugs and direct HD movie releases.
         </p>
 
         <a href="${cfg.lootUrl}" target="_blank" rel="noopener" style="
           display:block;width:100%;padding:13px;margin-bottom:10px;
-          background:#00f0ff;color:#030406;font-weight:800;font-size:0.95rem;
+          background:#00f0ff;color:#050507;font-weight:800;font-size:0.95rem;
           border-radius:12px;text-decoration:none;
         ">🔥 Join Loot Deals Channel</a>
 
@@ -76,7 +78,7 @@
         ">🎬 Join PrimeMovieHub Official</a>
 
         <button id="skip-fs-ad" style="
-          background:transparent;border:none;color:#64748b;
+          background:transparent;border:none;color:#6b7280;
           font-size:0.8rem;text-decoration:underline;cursor:pointer;
         ">Continue to Link →</button>
       </div>
@@ -88,4 +90,3 @@
     document.getElementById("skip-fs-ad").onclick = close;
   }
 })();
-                                        
