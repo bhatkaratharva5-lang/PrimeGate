@@ -2,434 +2,312 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="clckd" content="c5d367c9c7f19dcbefab66a7c2ec87e8" />
-  <title>PrimeKing Link • iOS Liquid Glass</title>
+  <title>PrimeKing Link • Pro</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+    :root { --cyan:#00f0ff; --purple:#a855f7; --green:#22c55e; --red:#f43f5e; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; }
     body {
-      background: #020305;
-      color: #ffffff;
-      min-height: 100vh;
-      padding: 18px 14px 50px;
-      position: relative;
-      overflow-x: hidden;
+      background:#030406; color:#f8fafc; min-height:100vh; padding:16px 14px 40px;
+      background-image:radial-gradient(circle at 15% 10%,rgba(0,240,255,.14),transparent 35%),
+                       radial-gradient(circle at 85% 25%,rgba(168,85,247,.15),transparent 40%);
     }
-    /* Liquid Ambient Orbs (pointer-events: none so they never block taps) */
-    .orb {
-      position: fixed; border-radius: 50%; filter: blur(75px);
-      z-index: 0; pointer-events: none; opacity: 0.55;
+    .wrap { max-width:600px; margin:0 auto; }
+    .glass {
+      background:rgba(14,18,28,.8); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+      border:1px solid rgba(0,240,255,.26); border-radius:18px; padding:16px; margin-bottom:14px;
     }
-    .orb-1 { width: 260px; height: 260px; background: #00d2ff; top: -60px; left: -60px; }
-    .orb-2 { width: 280px; height: 280px; background: #8b5cf6; bottom: 10%; right: -80px; }
-    .orb-3 { width: 200px; height: 200px; background: #10b981; top: 45%; left: 20%; opacity: 0.25; }
-
-    .container { max-width: 600px; margin: 0 auto; position: relative; z-index: 2; }
-
-    /* True iOS Liquid Glass Surface */
-    .liquid-glass {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04));
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-top: 1px solid rgba(255, 255, 255, 0.42);
-      border-left: 1px solid rgba(255, 255, 255, 0.32);
-      border-radius: 26px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+    .brand {
+      font-size:1.35rem; font-weight:900;
+      background:linear-gradient(90deg,var(--cyan),#c084fc);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
     }
-
-    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding: 4px 2px; }
-    .brand { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.4px; }
-    .glass-pill {
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #fff; padding: 8px 14px; border-radius: 999px;
-      font-size: 0.78rem; font-weight: 600; text-decoration: none;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+    .stat { text-align:center; padding:12px 6px; margin:0; }
+    .stat small { font-size:.66rem; color:var(--muted); text-transform:uppercase; display:block; }
+    .stat b { font-size:1.35rem; color:var(--cyan); }
+    .tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
+    .tab {
+      padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,.1);
+      background:rgba(255,255,255,.04); color:var(--muted); font-weight:800; font-size:.84rem; cursor:pointer;
     }
-    .glass-pill:active { transform: scale(0.96); }
-
-    /* Stats Row */
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
-    .stat-box { padding: 14px 12px; border-radius: 22px; text-align: center; }
-    .stat-num { font-size: 1.5rem; font-weight: 800; color: #fff; }
-    .stat-lbl { font-size: 0.68rem; color: rgba(255, 255, 255, 0.65); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
-
-    /* iOS Segmented Control */
-    .segmented {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 5px; border-radius: 999px; margin-bottom: 16px;
-    }
-    .seg-btn {
-      padding: 10px 6px; border: none; border-radius: 999px;
-      background: transparent; color: rgba(255, 255, 255, 0.7);
-      font-weight: 600; font-size: 0.82rem; cursor: pointer; transition: 0.2s;
-    }
-    .seg-btn.active {
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-    }
-
-    .card { padding: 20px; margin-bottom: 16px; }
-    .card h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; }
-
-    /* Frosted Inputs */
+    .tab.active { background:rgba(0,240,255,.18); border-color:var(--cyan); color:#fff; }
+    h2 { font-size:.98rem; margin-bottom:10px; }
     input, select {
-      width: 100%; padding: 13px 14px; border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(0, 0, 0, 0.35);
-      color: #fff; font-size: 0.92rem; margin-bottom: 10px;
+      width:100%; padding:11px; border-radius:10px; border:1px solid rgba(255,255,255,.14);
+      background:#06080e; color:#fff; font-size:.9rem; margin-bottom:9px;
     }
-    input::placeholder { color: rgba(255, 255, 255, 0.45); }
-    input:focus, select:focus { outline: none; border-color: rgba(255, 255, 255, 0.65); background: rgba(0, 0, 0, 0.5); }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-
-    /* Liquid Action Button */
-    .liquid-btn {
-      width: 100%; padding: 14px; border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.14));
-      color: #ffffff; font-weight: 700; font-size: 0.96rem;
-      cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      position: relative; z-index: 5;
+    .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .btn {
+      width:100%; padding:13px; border:none; border-radius:12px; font-weight:900; font-size:.94rem;
+      background:linear-gradient(135deg,var(--cyan),#38bdf8); color:#030406; cursor:pointer;
     }
-    .liquid-btn:active { transform: scale(0.98); background: rgba(255, 255, 255, 0.35); }
-    .liquid-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-    /* Filter Chips */
-    .chips { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; }
-    .chip {
-      padding: 6px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
-      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);
-      color: rgba(255, 255, 255, 0.75); cursor: pointer;
+    .btn:active { transform:scale(0.98); }
+    .msg {
+      margin-top:10px; padding:10px 12px; border-radius:10px; font-size:.82rem; font-weight:700;
+      display:none; word-break:break-all;
     }
-    .chip.active { background: rgba(255, 255, 255, 0.25); border-color: rgba(255, 255, 255, 0.5); color: #fff; }
-
-    /* Link Cards */
-    .link-card {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 20px; padding: 14px; margin-top: 12px;
+    .msg.ok { display:block; background:rgba(34,197,94,.16); border:1px solid var(--green); color:#86efac; }
+    .msg.err { display:block; background:rgba(244,63,94,.16); border:1px solid var(--red); color:#fda4af; }
+    .msg.info { display:block; background:rgba(0,240,255,.12); border:1px solid var(--cyan); color:var(--cyan); }
+    .item {
+      background:#070a12; border:1px solid rgba(255,255,255,.08);
+      border-radius:12px; padding:12px; margin-top:10px;
     }
-    .link-card.paused { opacity: 0.6; }
-    .link-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .badge {
-      display: inline-block; font-size: 0.68rem; font-weight: 700; padding: 3px 8px;
-      border-radius: 999px; background: rgba(255, 255, 255, 0.14); color: #fff; margin-right: 4px;
+    .short { display:block; color:var(--cyan); font-size:.82rem; font-weight:700; margin:5px 0; word-break:break-all; text-decoration:none; }
+    .orig { font-size:.72rem; color:#64748b; word-break:break-all; margin-bottom:8px; }
+    .acts { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+    .abtn {
+      padding:7px 4px; border-radius:8px; border:1px solid rgba(255,255,255,.1);
+      background:rgba(255,255,255,.06); color:#e2e8f0; font-size:.72rem; font-weight:700; cursor:pointer;
     }
-    .short-url {
-      display: block; color: #7dd3fc; font-size: 0.85rem; font-weight: 600;
-      margin: 8px 0 3px; word-break: break-all; text-decoration: none;
-    }
-    .dest-url { font-size: 0.74rem; color: rgba(255, 255, 255, 0.5); word-break: break-all; margin-bottom: 10px; }
-    .btn-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-    .mini-btn {
-      padding: 8px 4px; border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff; font-size: 0.72rem; font-weight: 600; cursor: pointer;
-    }
-    .mini-btn:active { transform: scale(0.95); }
-    .mini-btn.del { background: rgba(244, 63, 94, 0.22); border-color: rgba(244, 63, 94, 0.4); color: #fda4af; }
-
-    /* Modal */
-    .modal-bg {
-      display: none; position: fixed; inset: 0; z-index: 9999;
-      background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(18px);
-      align-items: center; justify-content: center; padding: 18px;
-    }
-    .modal-box { max-width: 370px; width: 100%; padding: 24px; text-align: center; }
+    .abtn.del { color:var(--red); background:rgba(244,63,94,.12); }
   </style>
 </head>
 <body>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-
-  <div class="container">
-    <div class="topbar">
-      <div class="brand">👑 PrimeKing</div>
-      <div style="display:flex;gap:8px;">
-        <a class="glass-pill" href="https://t.me/AmazonFlipkartLootAlert" target="_blank">🔥 Loot</a>
-        <a class="glass-pill" href="https://t.me/PrimeMovieHub_Official" target="_blank">🎬 Movies</a>
-      </div>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">👑 PrimeKing Pro</div>
+      <a href="https://t.me/AmazonFlipkartLootAlert" target="_blank" style="color:var(--cyan);font-size:.78rem;font-weight:700;text-decoration:none;">🔥 Telegram</a>
     </div>
 
-    <div class="stats-grid">
-      <div class="liquid-glass stat-box">
-        <div class="stat-num" id="statLinks">0</div>
-        <div class="stat-lbl">Total Links</div>
-      </div>
-      <div class="liquid-glass stat-box">
-        <div class="stat-num" id="statActive">0</div>
-        <div class="stat-lbl">Active</div>
-      </div>
-      <div class="liquid-glass stat-box">
-        <div class="stat-num" id="statClicks">0</div>
-        <div class="stat-lbl">Total Clicks</div>
-      </div>
+    <div class="stats">
+      <div class="glass stat"><small>Links</small><b id="sLinks">0</b></div>
+      <div class="glass stat"><small>Active</small><b id="sActive" style="color:var(--purple);">0</b></div>
+      <div class="glass stat"><small>Clicks</small><b id="sClicks" style="color:var(--green);">0</b></div>
     </div>
 
-    <div class="segmented">
-      <button type="button" class="seg-btn active" id="tabLinks" onclick="window.switchTab('links')">🔗 Links</button>
-      <button type="button" class="seg-btn" id="tabSettings" onclick="window.switchTab('settings')">⚡ Settings</button>
-      <button type="button" class="seg-btn" id="tabAdvisor" onclick="window.switchTab('advisor')">📊 Advisor</button>
+    <div class="tabs">
+      <button type="button" class="tab active" id="t1" onclick="showTab(1)">🔗 Links & Create</button>
+      <button type="button" class="tab" id="t2" onclick="showTab(2)">⚡ Live Settings</button>
     </div>
 
-    <!-- TAB 1: CREATE & MANAGE -->
-    <div id="viewLinks">
-      <div class="liquid-glass card">
-        <h2>Create Short Link</h2>
-        <input type="url" id="targetUrl" placeholder="Paste destination URL (https://...)" />
-        <div class="row-2">
+    <!-- TAB 1 -->
+    <div id="p1">
+      <div class="glass">
+        <h2>➕ Create Short Link</h2>
+        <input type="url" id="targetUrl" placeholder="Destination URL (https://...)" />
+        <div class="row">
           <input type="text" id="linkTitle" placeholder="Label (e.g. Pushpa 2)" />
           <input type="text" id="customAlias" placeholder="Alias (e.g. pushpa2)" maxlength="24" />
         </div>
-        <div class="row-2">
+        <div class="row">
           <select id="linkCategory">
-            <option value="Deals">🔥 Loot Deals</option>
+            <option value="Deals">🔥 Deals</option>
             <option value="Movies">🎬 Movies</option>
             <option value="General">⚡ General</option>
           </select>
           <select id="linkExpiry">
-            <option value="0">⏳ Expiry: Never</option>
+            <option value="0">⏳ Never Expire</option>
             <option value="1">⏳ 1 Hour</option>
             <option value="24">⏳ 24 Hours</option>
             <option value="168">⏳ 7 Days</option>
           </select>
         </div>
-        <button type="button" class="liquid-btn" id="createBtn" onclick="window.createLinkNow()">Create & Copy Link</button>
+        <button type="button" class="btn" id="createBtn" onclick="createLink()">Create & Copy Short Link</button>
+        <div class="msg" id="createMsg"></div>
       </div>
 
-      <div class="liquid-glass card">
-        <h2>Your Links</h2>
-        <div class="chips">
-          <button type="button" class="chip active" onclick="window.setFilter('ALL', this)">All</button>
-          <button type="button" class="chip" onclick="window.setFilter('Deals', this)">🔥 Deals</button>
-          <button type="button" class="chip" onclick="window.setFilter('Movies', this)">🎬 Movies</button>
-          <button type="button" class="chip" onclick="window.setFilter('General', this)">⚡ General</button>
-        </div>
-        <input type="text" id="searchBox" placeholder="Search links..." oninput="window.renderLinks()" />
-        <div id="linksContainer"><p style="color:rgba(255,255,255,0.55);font-size:0.85rem;text-align:center;padding:14px;">Loading links...</p></div>
+      <div class="glass">
+        <h2>📋 Your Links</h2>
+        <input type="text" id="searchBox" placeholder="Search links..." oninput="renderLinks()" />
+        <div id="listBox"><p style="color:var(--muted);font-size:.82rem;text-align:center;">Loading...</p></div>
       </div>
     </div>
 
-    <!-- TAB 2: LIVE SETTINGS -->
-    <div id="viewSettings" style="display:none;">
-      <div class="liquid-glass card">
-        <h2>Live Redirect & Ad Settings</h2>
+    <!-- TAB 2 -->
+    <div id="p2" style="display:none;">
+      <div class="glass">
+        <h2>⚡ Live Settings</h2>
         <input type="url" id="cfgLoot" placeholder="Loot Channel URL" />
         <input type="url" id="cfgMovie" placeholder="Movie Channel URL" />
         <select id="cfgTimer">
-          <option value="3">3 Seconds per step</option>
-          <option value="5" selected>5 Seconds per step</option>
-          <option value="8">8 Seconds per step</option>
+          <option value="3">3 Seconds / step</option>
+          <option value="5" selected>5 Seconds / step</option>
+          <option value="8">8 Seconds / step</option>
         </select>
-        <div class="row-2">
-          <input type="text" id="cfgMonetagSrc" placeholder="Monetag Script URL (optional)" />
-          <input type="text" id="cfgMonetagZone" placeholder="Monetag Zone ID (optional)" />
+        <div class="row">
+          <input type="text" id="cfgMonetagSrc" placeholder="Monetag Script URL" />
+          <input type="text" id="cfgMonetagZone" placeholder="Monetag Zone ID" />
         </div>
-        <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;margin-bottom:14px;cursor:pointer;">
+        <label style="display:flex;align-items:center;gap:8px;font-size:.84rem;margin-bottom:12px;">
           <input type="checkbox" id="cfgMonetagOn" style="width:auto;margin:0;" />
           Enable Monetag Auto-Ads
         </label>
-        <button type="button" class="liquid-btn" id="saveCfgBtn" onclick="window.saveSettingsNow()">Save Settings ✓</button>
+        <button type="button" class="btn" style="background:linear-gradient(135deg,#22c55e,#16a34a);" onclick="saveSettings()">Save Live Settings ✓</button>
+        <div class="msg" id="setMsg"></div>
       </div>
     </div>
-
-    <!-- TAB 3: ADS ADVISOR -->
-    <div id="viewAdvisor" style="display:none;">
-      <div class="liquid-glass card">
-        <h2>Smart Revenue Advisor</h2>
-        <select id="advNiche" onchange="window.calcAdvisor()">
-          <option value="deals">Loot Deals & Affiliate Links</option>
-          <option value="movies">Movies & Telegram Files</option>
-        </select>
-        <input type="range" id="advViews" min="500" max="100000" step="500" value="5000" style="width:100%;margin:10px 0;" oninput="window.calcAdvisor()" />
-        <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:600;margin-bottom:12px;">
-          <span>500/day</span>
-          <span id="advViewsLabel">5,000 clicks / day</span>
-          <span>100K/day</span>
-        </div>
-        <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:18px;padding:16px;">
-          <div style="font-size:0.72rem;opacity:0.7;">ESTIMATED MONTHLY REVENUE</div>
-          <div style="font-size:1.65rem;font-weight:800;margin:4px 0;" id="advEarn">₹4,500 – ₹10,500</div>
-          <div style="font-size:0.8rem;opacity:0.85;" id="advTip"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL -->
-  <div class="modal-bg" id="modalBg" onclick="if(event.target===this) window.closeModal()">
-    <div class="liquid-glass modal-box" id="modalContent"></div>
   </div>
 
   <script>
-    const API_URL = "https://primeking-api.bhatkaratharva5.workers.dev";
+    const API = "https://primeking-api.bhatkaratharva5.workers.dev";
     let allLinks = [];
-    let currentCategory = "ALL";
 
-    window.switchTab = function(tab) {
-      ["links", "settings", "advisor"].forEach(t => {
-        document.getElementById("view" + t.charAt(0).toUpperCase() + t.slice(1)).style.display = t === tab ? "block" : "none";
-        document.getElementById("tab" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
-      });
-      if (tab === "advisor") window.calcAdvisor();
-    };
+    function setBox(id, type, text) {
+      const el = document.getElementById(id);
+      el.className = "msg " + type;
+      el.textContent = text;
+    }
 
-    window.setFilter = function(cat, el) {
-      currentCategory = cat;
-      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-      el.classList.add("active");
-      window.renderLinks();
-    };
+    function showTab(n) {
+      document.getElementById("p1").style.display = n === 1 ? "block" : "none";
+      document.getElementById("p2").style.display = n === 2 ? "block" : "none";
+      document.getElementById("t1").className = "tab" + (n === 1 ? " active" : "");
+      document.getElementById("t2").className = "tab" + (n === 2 ? " active" : "");
+    }
 
-    window.loadSettings = async function() {
+    async function loadAll() {
       try {
-        const res = await fetch(`${API_URL}/api/settings`);
-        const cfg = await res.json();
-        document.getElementById("cfgLoot").value = cfg.lootUrl || "";
-        document.getElementById("cfgMovie").value = cfg.movieUrl || "";
-        document.getElementById("cfgTimer").value = cfg.timerSec || 5;
-        document.getElementById("cfgMonetagSrc").value = cfg.monetagSrc || "";
-        document.getElementById("cfgMonetagZone").value = cfg.monetagZone || "";
-        document.getElementById("cfgMonetagOn").checked = !!cfg.monetagEnabled;
-      } catch (e) {}
-    };
-
-    window.saveSettingsNow = async function() {
-      const btn = document.getElementById("saveCfgBtn");
-      btn.textContent = "Saving...";
-      btn.disabled = true;
-      try {
-        const payload = {
-          lootUrl: document.getElementById("cfgLoot").value.trim(),
-          movieUrl: document.getElementById("cfgMovie").value.trim(),
-          timerSec: Number(document.getElementById("cfgTimer").value) || 5,
-          monetagSrc: document.getElementById("cfgMonetagSrc").value.trim(),
-          monetagZone: document.getElementById("cfgMonetagZone").value.trim(),
-          monetagEnabled: document.getElementById("cfgMonetagOn").checked
-        };
-        const res = await fetch(`${API_URL}/api/settings`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        if (res.ok) alert("✅ Settings saved!");
-        else alert("Error saving settings (" + res.status + ")");
-      } catch (e) {
-        alert("Network error: " + e.message);
-      } finally {
-        btn.textContent = "Save Settings ✓";
-        btn.disabled = false;
-      }
-    };
-
-    window.loadDashboard = async function() {
-      try {
-        const res = await fetch(`${API_URL}/api/list`);
-        if (!res.ok) {
-          document.getElementById("linksContainer").innerHTML =
-            `<p style="color:#fda4af;font-size:0.84rem;text-align:center;padding:14px;">Worker Error (${res.status}). Check KV Binding PRIMEKING_LINKS.</p>`;
+        const res = await fetch(API + "/api/list");
+        const text = await res.text();
+        let data;
+        try { data = JSON.parse(text); } catch {
+          document.getElementById("listBox").innerHTML = `<div class="msg err">Worker Error (${res.status}): ${text.slice(0,100)}</div>`;
           return;
         }
-        const data = await res.json();
-        document.getElementById("statLinks").textContent = data.totalLinks || 0;
-        document.getElementById("statActive").textContent = data.activeLinks || 0;
-        document.getElementById("statClicks").textContent = data.totalClicks || 0;
+        if (data.error) {
+          document.getElementById("listBox").innerHTML = `<div class="msg err">API Error: ${data.error}</div>`;
+          return;
+        }
+        document.getElementById("sLinks").textContent = data.totalLinks || 0;
+        document.getElementById("sActive").textContent = data.activeLinks || 0;
+        document.getElementById("sClicks").textContent = data.totalClicks || 0;
         allLinks = data.links || [];
-        window.renderLinks();
-        await window.loadSettings();
-      } catch (e) {
-        document.getElementById("linksContainer").innerHTML =
-          `<p style="color:#fda4af;font-size:0.84rem;text-align:center;padding:14px;">Cannot connect to Worker API.</p>`;
-      }
-    };
+        renderLinks();
 
-    window.createLinkNow = async function() {
+        const sRes = await fetch(API + "/api/settings");
+        if (sRes.ok) {
+          const c = await sRes.json();
+          document.getElementById("cfgLoot").value = c.lootUrl || "";
+          document.getElementById("cfgMovie").value = c.movieUrl || "";
+          document.getElementById("cfgTimer").value = c.timerSec || 5;
+          document.getElementById("cfgMonetagSrc").value = c.monetagSrc || "";
+          document.getElementById("cfgMonetagZone").value = c.monetagZone || "";
+          document.getElementById("cfgMonetagOn").checked = !!c.monetagEnabled;
+        }
+      } catch (e) {
+        document.getElementById("listBox").innerHTML = `<div class="msg err">Cannot reach Worker: ${e.message}</div>`;
+      }
+    }
+
+    async function createLink() {
       const target = document.getElementById("targetUrl").value.trim();
       const title = document.getElementById("linkTitle").value.trim();
       const alias = document.getElementById("customAlias").value.trim();
       const category = document.getElementById("linkCategory").value;
       const expiresInHours = document.getElementById("linkExpiry").value;
-      const btn = document.getElementById("createBtn");
 
       if (!target || !target.startsWith("http")) {
-        alert("Please paste a valid URL starting with http:// or https://");
+        setBox("createMsg", "err", "❌ Enter a valid URL starting with http:// or https://");
         return;
       }
 
-      btn.textContent = "Creating...";
-      btn.disabled = true;
-
+      setBox("createMsg", "info", "⏳ Creating short link...");
       try {
-        const res = await fetch(`${API_URL}/api/shorten`, {
+        const res = await fetch(API + "/api/shorten", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ target, alias, title, category, expiresInHours })
         });
-        const data = await res.json();
-        if (data.error) {
-          alert(data.error);
+        const text = await res.text();
+        let data;
+        try { data = JSON.parse(text); } catch {
+          setBox("createMsg", "err", `❌ Worker Error (${res.status}): ${text.slice(0,100)}`);
           return;
         }
-        const shortUrl = `${window.location.origin}/step1.html?id=${data.id}`;
+        if (data.error) {
+          setBox("createMsg", "err", "❌ " + data.error);
+          return;
+        }
+        const shortUrl = window.location.origin + "/step1.html?id=" + data.id;
         if (navigator.clipboard) navigator.clipboard.writeText(shortUrl).catch(() => {});
-        alert("✅ Short Link Created & Copied:\n\n" + shortUrl);
+        setBox("createMsg", "ok", "✅ Created & Copied: " + shortUrl);
         document.getElementById("targetUrl").value = "";
         document.getElementById("linkTitle").value = "";
         document.getElementById("customAlias").value = "";
-        await window.loadDashboard();
+        loadAll();
       } catch (e) {
-        alert("Failed to create link: " + e.message);
-      } finally {
-        btn.textContent = "Create & Copy Link";
-        btn.disabled = false;
+        setBox("createMsg", "err", "❌ Network Error: " + e.message);
       }
-    };
+    }
 
-    window.toggleActive = async function(id, currentState) {
-      await fetch(`${API_URL}/api/update`, {
+    async function saveSettings() {
+      setBox("setMsg", "info", "⏳ Saving...");
+      try {
+        const res = await fetch(API + "/api/settings", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            lootUrl: document.getElementById("cfgLoot").value.trim(),
+            movieUrl: document.getElementById("cfgMovie").value.trim(),
+            timerSec: Number(document.getElementById("cfgTimer").value) || 5,
+            monetagSrc: document.getElementById("cfgMonetagSrc").value.trim(),
+            monetagZone: document.getElementById("cfgMonetagZone").value.trim(),
+            monetagEnabled: document.getElementById("cfgMonetagOn").checked
+          })
+        });
+        if (res.ok) setBox("setMsg", "ok", "✅ Live settings saved!");
+        else setBox("setMsg", "err", "❌ Save failed (" + res.status + ")");
+      } catch (e) {
+        setBox("setMsg", "err", "❌ " + e.message);
+      }
+    }
+
+    async function toggleLink(id, cur) {
+      await fetch(API + "/api/update", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, active: !currentState })
+        body: JSON.stringify({ id, active: !cur })
       });
-      await window.loadDashboard();
-    };
+      loadAll();
+    }
 
-    window.openEditModal = function(id) {
-      const item = allLinks.find(x => x.id === id);
-      if (!item) return;
-      document.getElementById("modalContent").innerHTML = `
-        <h3 style="margin-bottom:14px;">Edit ${item.id}</h3>
-        <input type="text" id="editTitle" value="${item.title}" placeholder="Title" />
-        <input type="url" id="editUrl" value="${item.url}" placeholder="Destination URL" />
-        <button type="button" class="liquid-btn" onclick="window.saveEdit('${item.id}')">Save Changes</button>
-        <button type="button" class="glass-pill" style="margin-top:12px;width:100%;justify-content:center;" onclick="window.closeModal()">Cancel</button>
-      `;
-      document.getElementById("modalBg").style.display = "flex";
-    };
+    async function delLink(id) {
+      await fetch(API + "/api/delete?id=" + encodeURIComponent(id), { method: "DELETE" });
+      loadAll();
+    }
 
-    window.saveEdit = async function(id) {
-      const title = document.getElementById("editTitle").value.trim();
-      const url = document.getElementById("editUrl").value.trim();
-      await fetch(`${API_URL}/api/update`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, title, url })
-      });
-      window.closeModal();
-      await window.loadDashboard();
-    };
+    function copyUrl(u) {
+      if (navigator.clipboard) navigator.clipboard.writeText(u).catch(() => {});
+      setBox("createMsg", "ok", "📋 Copied: " + u);
+    }
 
-    window.showQR = function(shortUrl, title) {
-      const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&bgcolor=0b0e17&color=ffffff&data=${encodeURIComponent(shortUrl)}`;
-      document.getElementById("modalContent").innerHTML = `
-        <h3 style="margin-bottom:6px;">QR Code</h3>
-        <p style="font-size:0.8rem;opacity:0.7;margin-bottom:14px;">${title}</p
+    function renderLinks() {
+      const q = document.getElementById("searchBox").value.toLowerCase();
+      const box = document.getElementById("listBox");
+      const list = allLinks.filter(x =>
+        (x.title || "").toLowerCase().includes(q) || (x.id || "").toLowerCase().includes(q)
+      );
+      if (!list.length) {
+        box.innerHTML = `<p style="color:var(--muted);font-size:.82rem;text-align:center;padding:12px;">No links yet.</p>`;
+        return;
+      }
+      box.innerHTML = list.map(x => {
+        const u = window.location.origin + "/step1.html?id=" + x.id;
+        return `
+          <div class="item">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:.9rem;">${x.title}</strong>
+              <span style="color:var(--cyan);font-size:.75rem;font-weight:800;">👆 ${x.clicks || 0}</span>
+            </div>
+            <a class="short" href="${u}" target="_blank">${u}</a>
+            <div class="orig">${x.url}</div>
+            <div class="acts">
+              <button type="button" class="abtn" onclick="copyUrl('${u}')">📋 Copy</button>
+              <button type="button" class="abtn" onclick="window.open('https://wa.me/?text='+encodeURIComponent('${u}'),'_blank')">💬 Share</button>
+              <button type="button" class="abtn" onclick="toggleLink('${x.id}',${x.active})">${x.active ? "⏸️ Pause" : "▶️ Resume"}</button>
+              <button type="button" class="abtn del" onclick="delLink('${x.id}')">🗑️ Del</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    loadAll();
+  </script>
+</body>
+  </html>
+
