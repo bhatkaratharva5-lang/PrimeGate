@@ -32,13 +32,11 @@
       border: 1px solid var(--border); border-radius: 20px;
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
     }
-    .login-box { max-width: 390px; margin: 70px auto; padding: 32px 24px; text-align: center; }
     .brand-glow {
-      font-size: 1.65rem; font-weight: 900;
+      font-size: 1.4rem; font-weight: 900;
       background: linear-gradient(90deg, var(--cyan), #c084fc);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .err-msg { color: var(--red); font-size: 0.84rem; margin-top: 12px; display: none; font-weight: 700; }
     .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .pill-btn {
       background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
@@ -129,133 +127,119 @@
 </head>
 <body>
   <div class="container">
-    <!-- PIN LOCK SCREEN (Uses type="tel" so browser never autofills "password") -->
-    <div id="loginView" class="glass login-box">
-      <div class="brand-glow">👑 PrimeKing Link</div>
-      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:18px;">Enter Admin PIN</p>
-      <input type="tel" id="pinInput" autocomplete="off" placeholder="Enter 4-digit PIN" style="text-align:center;font-size:1.1rem;letter-spacing:4px;" />
-      <button type="button" class="btn-neon" id="unlockBtn" onclick="unlockNow()">Unlock Studio →</button>
-      <div class="err-msg" id="loginErr"></div>
+    <div class="topbar">
+      <div class="brand-glow">👑 PrimeKing Pro</div>
+      <div style="display:flex;gap:8px;">
+        <a class="pill-btn" href="https://t.me/AmazonFlipkartLootAlert" target="_blank">🔥 Loot</a>
+        <a class="pill-btn" href="https://t.me/PrimeMovieHub_Official" target="_blank">🎬 Movies</a>
+      </div>
     </div>
 
-    <!-- MAIN DASHBOARD -->
-    <div id="dashboardView" style="display:none;">
-      <div class="topbar">
-        <div class="brand-glow" style="font-size:1.35rem;margin:0;">👑 PrimeKing Pro</div>
-        <div style="display:flex;gap:8px;">
-          <a class="pill-btn" href="https://t.me/AmazonFlipkartLootAlert" target="_blank">🔥 Loot</a>
-          <a class="pill-btn" href="https://t.me/PrimeMovieHub_Official" target="_blank">🎬 Movies</a>
-          <button type="button" class="pill-btn" onclick="logoutNow()">🔒</button>
-        </div>
+    <div class="stats-grid">
+      <div class="glass stat-card">
+        <div class="stat-label">Total Links</div>
+        <div class="stat-val" id="statLinks">0</div>
       </div>
-
-      <div class="stats-grid">
-        <div class="glass stat-card">
-          <div class="stat-label">Total Links</div>
-          <div class="stat-val" id="statLinks">0</div>
-        </div>
-        <div class="glass stat-card">
-          <div class="stat-label">Active Links</div>
-          <div class="stat-val" id="statActive" style="color:var(--purple);">0</div>
-        </div>
-        <div class="glass stat-card">
-          <div class="stat-label">Total Clicks</div>
-          <div class="stat-val" id="statClicks" style="color:var(--green);">0</div>
-        </div>
+      <div class="glass stat-card">
+        <div class="stat-label">Active Links</div>
+        <div class="stat-val" id="statActive" style="color:var(--purple);">0</div>
       </div>
-
-      <div class="top-banner" id="topLinkBox" style="display:none;">
-        <span>🏆 Top Link: <strong id="topLinkTitle" style="color:#fff;"></strong></span>
-        <span style="color:var(--cyan);font-weight:800;" id="topLinkClicks"></span>
+      <div class="glass stat-card">
+        <div class="stat-label">Total Clicks</div>
+        <div class="stat-val" id="statClicks" style="color:var(--green);">0</div>
       </div>
+    </div>
 
-      <div class="tabs">
-        <button type="button" class="tab active" id="tabLinks" onclick="switchTab('links')">🔗 Links & Create</button>
-        <button type="button" class="tab" id="tabSettings" onclick="switchTab('settings')">⚡ Live Settings</button>
-        <button type="button" class="tab" id="tabAdvisor" onclick="switchTab('advisor')">📊 Ads Advisor</button>
-      </div>
+    <div class="top-banner" id="topLinkBox" style="display:none;">
+      <span>🏆 Top Link: <strong id="topLinkTitle" style="color:#fff;"></strong></span>
+      <span style="color:var(--cyan);font-weight:800;" id="topLinkClicks"></span>
+    </div>
 
-      <!-- TAB 1: CREATE & MANAGE -->
-      <div id="viewLinks">
-        <div class="glass card">
-          <h2>➕ Create Smart Short Link</h2>
-          <input type="url" id="targetUrl" placeholder="Destination URL (https://...)" />
-          <div class="row-2">
-            <input type="text" id="linkTitle" placeholder="Label (e.g. Pushpa 2 HD)" />
-            <input type="text" id="customAlias" placeholder="Custom Alias (e.g. pushpa2)" maxlength="24" />
-          </div>
-          <div class="row-2">
-            <select id="linkCategory">
-              <option value="Deals">🔥 Loot Deals</option>
-              <option value="Movies">🎬 Movies / Series</option>
-              <option value="General">⚡ General / File</option>
-            </select>
-            <select id="linkExpiry">
-              <option value="0">⏳ Expiry: Never</option>
-              <option value="1">⏳ Expire in 1 Hour</option>
-              <option value="24">⏳ Expire in 24 Hours</option>
-              <option value="168">⏳ Expire in 7 Days</option>
-            </select>
-          </div>
-          <input type="text" id="linkPassword" placeholder="Optional Visitor Code (leave blank for public)" />
-          <button type="button" class="btn-neon" id="createBtn" onclick="createLinkNow()">Create & Copy Short Link</button>
+    <div class="tabs">
+      <button type="button" class="tab active" id="tabLinks" onclick="switchTab('links')">🔗 Links & Create</button>
+      <button type="button" class="tab" id="tabSettings" onclick="switchTab('settings')">⚡ Live Settings</button>
+      <button type="button" class="tab" id="tabAdvisor" onclick="switchTab('advisor')">📊 Ads Advisor</button>
+    </div>
+
+    <!-- TAB 1: CREATE & MANAGE -->
+    <div id="viewLinks">
+      <div class="glass card">
+        <h2>➕ Create Smart Short Link</h2>
+        <input type="url" id="targetUrl" placeholder="Destination URL (https://...)" />
+        <div class="row-2">
+          <input type="text" id="linkTitle" placeholder="Label (e.g. Pushpa 2 HD)" />
+          <input type="text" id="customAlias" placeholder="Custom Alias (e.g. pushpa2)" maxlength="24" />
         </div>
-
-        <div class="glass card">
-          <h2>📋 Manage Links</h2>
-          <div class="chips">
-            <button type="button" class="chip active" onclick="setFilter('ALL', this)">All</button>
-            <button type="button" class="chip" onclick="setFilter('Deals', this)">🔥 Deals</button>
-            <button type="button" class="chip" onclick="setFilter('Movies', this)">🎬 Movies</button>
-            <button type="button" class="chip" onclick="setFilter('General', this)">⚡ General</button>
-          </div>
-          <input type="text" id="searchBox" placeholder="Search title, alias, or URL..." oninput="renderLinks()" />
-          <div id="linksContainer"></div>
-        </div>
-      </div>
-
-      <!-- TAB 2: LIVE SETTINGS -->
-      <div id="viewSettings" style="display:none;">
-        <div class="glass card">
-          <h2>⚡ Zero-Code Live Settings</h2>
-          <input type="url" id="cfgLoot" placeholder="Loot Channel URL" />
-          <input type="url" id="cfgMovie" placeholder="Movie Channel URL" />
-          <select id="cfgTimer">
-            <option value="3">3 Seconds per step</option>
-            <option value="5" selected>5 Seconds per step</option>
-            <option value="8">8 Seconds per step</option>
+        <div class="row-2">
+          <select id="linkCategory">
+            <option value="Deals">🔥 Loot Deals</option>
+            <option value="Movies">🎬 Movies / Series</option>
+            <option value="General">⚡ General / File</option>
           </select>
-          <div class="row-2">
-            <input type="text" id="cfgMonetagSrc" placeholder="Monetag Script URL (optional)" />
-            <input type="text" id="cfgMonetagZone" placeholder="Monetag Zone ID (optional)" />
-          </div>
-          <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;color:#e2e8f0;margin-bottom:14px;cursor:pointer;">
-            <input type="checkbox" id="cfgMonetagOn" style="width:auto;margin:0;" />
-            Enable Monetag Auto-Ads Across All Pages
-          </label>
-          <button type="button" class="btn-neon" style="background:linear-gradient(135deg,#22c55e,#16a34a);" onclick="saveSettings()">Save Live Settings ✓</button>
+          <select id="linkExpiry">
+            <option value="0">⏳ Expiry: Never</option>
+            <option value="1">⏳ Expire in 1 Hour</option>
+            <option value="24">⏳ Expire in 24 Hours</option>
+            <option value="168">⏳ Expire in 7 Days</option>
+          </select>
         </div>
+        <button type="button" class="btn-neon" id="createBtn" onclick="createLinkNow()">Create & Copy Short Link</button>
       </div>
 
-      <!-- TAB 3: ADS ADVISOR -->
-      <div id="viewAdvisor" style="display:none;">
-        <div class="glass card">
-          <h2>📊 Smart Ads & Revenue Advisor</h2>
-          <select id="advNiche" onchange="calcAdvisor()">
-            <option value="deals">Loot Deals & Affiliate Links</option>
-            <option value="movies">Movies & Telegram File Links</option>
-          </select>
-          <input type="range" id="advViews" min="500" max="100000" step="500" value="5000" style="width:100%;accent-color:var(--cyan);margin:10px 0;" oninput="calcAdvisor()" />
-          <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--cyan);font-weight:700;margin-bottom:12px;">
-            <span>500/day</span>
-            <span id="advViewsLabel">5,000 clicks / day</span>
-            <span>100K/day</span>
-          </div>
-          <div style="background:rgba(0,240,255,0.08);border:1px solid rgba(0,240,255,0.3);border-radius:14px;padding:14px;">
-            <div style="font-size:0.72rem;color:var(--muted);">ESTIMATED MONTHLY REVENUE</div>
-            <div style="font-size:1.6rem;font-weight:900;color:var(--green);margin:4px 0;" id="advEarn">₹4,500 – ₹10,500</div>
-            <div style="font-size:0.8rem;color:#cbd5e1;" id="advTip"></div>
-          </div>
+      <div class="glass card">
+        <h2>📋 Manage Links</h2>
+        <div class="chips">
+          <button type="button" class="chip active" onclick="setFilter('ALL', this)">All</button>
+          <button type="button" class="chip" onclick="setFilter('Deals', this)">🔥 Deals</button>
+          <button type="button" class="chip" onclick="setFilter('Movies', this)">🎬 Movies</button>
+          <button type="button" class="chip" onclick="setFilter('General', this)">⚡ General</button>
+        </div>
+        <input type="text" id="searchBox" placeholder="Search title, alias, or URL..." oninput="renderLinks()" />
+        <div id="linksContainer"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: LIVE SETTINGS -->
+    <div id="viewSettings" style="display:none;">
+      <div class="glass card">
+        <h2>⚡ Zero-Code Live Settings</h2>
+        <input type="url" id="cfgLoot" placeholder="Loot Channel URL" />
+        <input type="url" id="cfgMovie" placeholder="Movie Channel URL" />
+        <select id="cfgTimer">
+          <option value="3">3 Seconds per step</option>
+          <option value="5" selected>5 Seconds per step</option>
+          <option value="8">8 Seconds per step</option>
+        </select>
+        <div class="row-2">
+          <input type="text" id="cfgMonetagSrc" placeholder="Monetag Script URL (optional)" />
+          <input type="text" id="cfgMonetagZone" placeholder="Monetag Zone ID (optional)" />
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;color:#e2e8f0;margin-bottom:14px;cursor:pointer;">
+          <input type="checkbox" id="cfgMonetagOn" style="width:auto;margin:0;" />
+          Enable Monetag Auto-Ads Across All Pages
+        </label>
+        <button type="button" class="btn-neon" style="background:linear-gradient(135deg,#22c55e,#16a34a);" onclick="saveSettings()">Save Live Settings ✓</button>
+      </div>
+    </div>
+
+    <!-- TAB 3: ADS ADVISOR -->
+    <div id="viewAdvisor" style="display:none;">
+      <div class="glass card">
+        <h2>📊 Smart Ads & Revenue Advisor</h2>
+        <select id="advNiche" onchange="calcAdvisor()">
+          <option value="deals">Loot Deals & Affiliate Links</option>
+          <option value="movies">Movies & Telegram File Links</option>
+        </select>
+        <input type="range" id="advViews" min="500" max="100000" step="500" value="5000" style="width:100%;accent-color:var(--cyan);margin:10px 0;" oninput="calcAdvisor()" />
+        <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--cyan);font-weight:700;margin-bottom:12px;">
+          <span>500/day</span>
+          <span id="advViewsLabel">5,000 clicks / day</span>
+          <span>100K/day</span>
+        </div>
+        <div style="background:rgba(0,240,255,0.08);border:1px solid rgba(0,240,255,0.3);border-radius:14px;padding:14px;">
+          <div style="font-size:0.72rem;color:var(--muted);">ESTIMATED MONTHLY REVENUE</div>
+          <div style="font-size:1.6rem;font-weight:900;color:var(--green);margin:4px 0;" id="advEarn">₹4,500 – ₹10,500</div>
+          <div style="font-size:0.8rem;color:#cbd5e1;" id="advTip"></div>
         </div>
       </div>
     </div>
@@ -270,31 +254,6 @@
     const API_URL = "https://primeking-api.bhatkaratharva5.workers.dev";
     let allLinks = [];
     let currentCategory = "ALL";
-
-    function getPin() { return localStorage.getItem("primeking_pin") || ""; }
-
-    function showErr(msg) {
-      const el = document.getElementById("loginErr");
-      el.textContent = msg;
-      el.style.display = "block";
-    }
-
-    async function unlockNow() {
-      const pin = document.getElementById("pinInput").value.trim();
-      if (!pin) return showErr("Please enter your PIN.");
-      const btn = document.getElementById("unlockBtn");
-      btn.textContent = "Connecting...";
-      btn.disabled = true;
-      localStorage.setItem("primeking_pin", pin);
-      await loadDashboard();
-      btn.textContent = "Unlock Studio →";
-      btn.disabled = false;
-    }
-
-    function logoutNow() {
-      localStorage.removeItem("primeking_pin");
-      location.reload();
-    }
 
     function switchTab(tab) {
       ["links", "settings", "advisor"].forEach(t => {
@@ -335,29 +294,21 @@
       };
       const res = await fetch(`${API_URL}/api/settings`, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "X-Admin-Pin": getPin() },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
       });
       if (res.ok) alert("✅ Settings saved!");
     }
 
     async function loadDashboard() {
-      const pin = getPin();
-      if (!pin) return;
       try {
-        const res = await fetch(`${API_URL}/api/list`, { headers: { "X-Admin-Pin": pin } });
-        if (res.status === 401) {
-          localStorage.removeItem("primeking_pin");
-          return showErr("❌ Wrong PIN! Check ADMIN_PIN in your Worker.");
-        }
+        const res = await fetch(`${API_URL}/api/list`);
         if (!res.ok) {
-          return showErr(`❌ Worker Error (${res.status}). Check KV Binding PRIMEKING_LINKS.`);
+          document.getElementById("linksContainer").innerHTML =
+            `<p style="color:var(--red);font-size:0.85rem;text-align:center;padding:18px;">Worker Error (${res.status}): Make sure KV PRIMEKING_LINKS is bound.</p>`;
+          return;
         }
         const data = await res.json();
-        document.getElementById("loginErr").style.display = "none";
-        document.getElementById("loginView").style.display = "none";
-        document.getElementById("dashboardView").style.display = "block";
-
         document.getElementById("statLinks").textContent = data.totalLinks;
         document.getElementById("statActive").textContent = data.activeLinks;
         document.getElementById("statClicks").textContent = data.totalClicks;
@@ -372,7 +323,8 @@
         renderLinks();
         await loadSettings();
       } catch (e) {
-        showErr("❌ Cannot reach Worker: " + e.message);
+        document.getElementById("linksContainer").innerHTML =
+          `<p style="color:var(--red);font-size:0.85rem;text-align:center;padding:18px;">Cannot reach Worker API. Deploy updated worker.js first.</p>`;
       }
     }
 
@@ -382,7 +334,6 @@
       const alias = document.getElementById("customAlias").value.trim();
       const category = document.getElementById("linkCategory").value;
       const expiresInHours = document.getElementById("linkExpiry").value;
-      const password = document.getElementById("linkPassword").value.trim();
       const btn = document.getElementById("createBtn");
 
       if (!target || !target.startsWith("http")) return alert("Enter a valid URL (https://...)");
@@ -392,8 +343,8 @@
       try {
         const res = await fetch(`${API_URL}/api/shorten`, {
           method: "POST",
-          headers: { "Content-Type": "application/json", "X-Admin-Pin": getPin() },
-          body: JSON.stringify({ target, alias, title, category, expiresInHours, password })
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ target, alias, title, category, expiresInHours })
         });
         const data = await res.json();
         if (data.error) return alert(data.error);
@@ -404,7 +355,6 @@
         document.getElementById("targetUrl").value = "";
         document.getElementById("linkTitle").value = "";
         document.getElementById("customAlias").value = "";
-        document.getElementById("linkPassword").value = "";
         await loadDashboard();
       } finally {
         btn.textContent = "Create & Copy Short Link";
@@ -415,5 +365,58 @@
     async function toggleActive(id, currentState) {
       await fetch(`${API_URL}/api/update`, {
         method: "PUT",
-        headers: { "Content-Type": "application/json", "X-Admin-Pin": getPin() },
-        body: JSON.stringify({
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, active: !currentState })
+      });
+      await loadDashboard();
+    }
+
+    function openEditModal(id) {
+      const item = allLinks.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("modalContent").innerHTML = `
+        <h3 style="color:var(--cyan);margin-bottom:12px;">✏️ Edit ${item.id}</h3>
+        <input type="text" id="editTitle" value="${item.title}" placeholder="Title" />
+        <input type="url" id="editUrl" value="${item.url}" placeholder="Destination URL" />
+        <button type="button" class="btn-neon" onclick="saveEdit('${item.id}')">Save Changes</button>
+        <button type="button" class="pill-btn" style="margin-top:10px;width:100%;" onclick="closeModal()">Cancel</button>
+      `;
+      document.getElementById("modalBg").style.display = "flex";
+    }
+
+    async function saveEdit(id) {
+      const title = document.getElementById("editTitle").value.trim();
+      const url = document.getElementById("editUrl").value.trim();
+      await fetch(`${API_URL}/api/update`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, title, url })
+      });
+      closeModal();
+      await loadDashboard();
+    }
+
+    function showQR(shortUrl, title) {
+      const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&bgcolor=0e1017&color=00f0ff&data=${encodeURIComponent(shortUrl)}`;
+      document.getElementById("modalContent").innerHTML = `
+        <h3 style="color:var(--cyan);margin-bottom:6px;">📱 QR Code</h3>
+        <p style="font-size:0.8rem;color:var(--muted);margin-bottom:14px;">${title}</p>
+        <img src="${qrApi}" alt="QR Code" style="border-radius:14px;border:1px solid var(--cyan);padding:8px;background:#0e1017;" />
+        <div style="font-size:0.75rem;color:var(--cyan);margin:10px 0;word-break:break-all;">${shortUrl}</div>
+        <button type="button" class="btn-neon" onclick="closeModal()">Done</button>
+      `;
+      document.getElementById("modalBg").style.display = "flex";
+    }
+
+    function closeModal() { document.getElementById("modalBg").style.display = "none"; }
+
+    async function deleteLink(id) {
+      if (!confirm(`Delete link ${id} permanently?`)) return;
+      await fetch(`${API_URL}/api/delete?id=${encodeURIComponent(id)}`, {
+        method: "DELETE"
+      });
+      await loadDashboard();
+    }
+
+    function shareWhatsApp(shortUrl, title) {
+      const msg = `🔥 *${title}*\n👉 Open Link: ${shortUrl}\n\n⚡ Join Telegram for more: https://t.me/Amazon
