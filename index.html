@@ -8,8 +8,8 @@
   <style>
     :root {
       --bg: #030406;
-      --glass: rgba(14, 18, 28, 0.68);
-      --glass-border: rgba(0, 240, 255, 0.22);
+      --glass: rgba(14, 18, 28, 0.72);
+      --glass-border: rgba(0, 240, 255, 0.24);
       --cyan: #00f0ff;
       --purple: #a855f7;
       --green: #22c55e;
@@ -31,7 +31,6 @@
     }
     .container { max-width: 640px; margin: 0 auto; }
 
-    /* Liquid Glass Card */
     .glass {
       background: var(--glass);
       backdrop-filter: blur(20px);
@@ -41,7 +40,6 @@
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    /* Login Lock Screen */
     .login-box { max-width: 390px; margin: 70px auto; padding: 32px 24px; text-align: center; }
     .brand-glow {
       font-size: 1.65rem; font-weight: 900; letter-spacing: -0.5px;
@@ -50,8 +48,8 @@
       margin-bottom: 6px;
     }
     .login-box p { color: var(--muted); font-size: 0.85rem; margin-bottom: 20px; }
+    .err-msg { color: var(--red); font-size: 0.82rem; margin-top: 10px; display: none; font-weight: 700; }
 
-    /* Top Bar & Section Tabs */
     .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .pill-btn {
       background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
@@ -73,7 +71,6 @@
       box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
     }
 
-    /* Stats Row */
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
     .stat-card { padding: 14px 12px; border-radius: 16px; }
     .stat-label { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
@@ -85,7 +82,6 @@
       display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem;
     }
 
-    /* Form Controls */
     .card { padding: 18px; margin-bottom: 16px; }
     .card h2 { font-size: 1rem; margin-bottom: 12px; color: #fff; display: flex; align-items: center; gap: 6px; }
     input[type="text"], input[type="url"], input[type="password"], select {
@@ -102,7 +98,6 @@
       box-shadow: 0 4px 20px rgba(0, 240, 255, 0.3);
     }
 
-    /* Filter Chips */
     .chips { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; padding-bottom: 2px; }
     .chip {
       padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
@@ -111,7 +106,6 @@
     }
     .chip.active { background: rgba(0, 240, 255, 0.18); border-color: var(--cyan); color: var(--cyan); }
 
-    /* Link Items */
     .link-item {
       background: rgba(6, 8, 14, 0.8); border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 14px; padding: 14px; margin-top: 10px;
@@ -144,7 +138,6 @@
     }
     .act-btn.del { color: var(--red); background: rgba(244, 63, 94, 0.12); }
 
-    /* Modal */
     .modal-bg {
       display: none; position: fixed; inset: 0; z-index: 9999;
       background: rgba(2, 3, 6, 0.88); backdrop-filter: blur(12px);
@@ -159,8 +152,9 @@
     <div id="loginView" class="glass login-box">
       <div class="brand-glow">👑 PrimeKing Link</div>
       <p>URLKing & LiteShort Pro Engine • Enter PIN</p>
-      <input type="password" id="pinInput" placeholder="Admin PIN" />
-      <button class="btn-neon" onclick="unlockDashboard()">Unlock Studio →</button>
+      <input type="password" id="pinInput" inputmode="numeric" placeholder="Admin PIN (Default: 2026)" />
+      <button type="button" class="btn-neon" id="unlockBtn">Unlock Studio →</button>
+      <div class="err-msg" id="loginErr"></div>
     </div>
 
     <!-- MAIN DASHBOARD -->
@@ -170,7 +164,7 @@
         <div style="display:flex;gap:8px;">
           <a class="pill-btn" href="https://t.me/AmazonFlipkartLootAlert" target="_blank">🔥 Loot</a>
           <a class="pill-btn" href="https://t.me/PrimeMovieHub_Official" target="_blank">🎬 Movies</a>
-          <button class="pill-btn" onclick="logout()">🔒</button>
+          <button type="button" class="pill-btn" id="lockBtn">🔒</button>
         </div>
       </div>
 
@@ -197,16 +191,16 @@
 
       <!-- Navigation Tabs -->
       <div class="tabs">
-        <button class="tab active" id="tabLinks" onclick="switchTab('links')">🔗 Links & Create</button>
-        <button class="tab" id="tabSettings" onclick="switchTab('settings')">⚡ Live Settings</button>
-        <button class="tab" id="tabAdvisor" onclick="switchTab('advisor')">📊 Ads Advisor</button>
+        <button type="button" class="tab active" id="tabLinks" onclick="switchTab('links')">🔗 Links & Create</button>
+        <button type="button" class="tab" id="tabSettings" onclick="switchTab('settings')">⚡ Live Settings</button>
+        <button type="button" class="tab" id="tabAdvisor" onclick="switchTab('advisor')">📊 Ads Advisor</button>
       </div>
 
       <!-- TAB 1: LINKS & CREATOR -->
       <div id="viewLinks">
         <div class="glass card">
           <h2>➕ Create Smart Short Link</h2>
-          <input type="url" id="targetUrl" placeholder="Destination URL (https://...)" required />
+          <input type="url" id="targetUrl" placeholder="Destination URL (https://...)" />
           <div class="row-2">
             <input type="text" id="linkTitle" placeholder="Label (e.g. Pushpa 2 HD)" />
             <input type="text" id="customAlias" placeholder="Custom Alias (e.g. pushpa2)" maxlength="24" />
@@ -214,6 +208,217 @@
           <div class="row-2">
             <select id="linkCategory">
               <option value="Deals">🔥 Loot Deals</option>
+              <option value="Movies">🎬 Movies / Series</option>
+              <option value="General">⚡ General / File</option>
+            </select>
+            <select id="linkExpiry">
+              <option value="0">⏳ Expiry: Never</option>
+              <option value="1">⏳ Expire in 1 Hour</option>
+              <option value="24">⏳ Expire in 24 Hours</option>
+              <option value="168">⏳ Expire in 7 Days</option>
+            </select>
+          </div>
+          <input type="text" id="linkPassword" placeholder="Optional Visitor Password (leave blank for public)" />
+          <button type="button" class="btn-neon" id="createBtn">Create & Copy Short Link</button>
+        </div>
+
+        <div class="glass card">
+          <h2>📋 Manage Links</h2>
+          <div class="chips">
+            <button type="button" class="chip active" onclick="setFilter('ALL', this)">All</button>
+            <button type="button" class="chip" onclick="setFilter('Deals', this)">🔥 Deals</button>
+            <button type="button" class="chip" onclick="setFilter('Movies', this)">🎬 Movies</button>
+            <button type="button" class="chip" onclick="setFilter('General', this)">⚡ General</button>
+          </div>
+          <input type="text" id="searchBox" placeholder="Search title, alias, or destination URL..." oninput="renderLinks()" />
+          <div id="linksContainer"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: ZERO-CODE LIVE SETTINGS -->
+      <div id="viewSettings" style="display:none;">
+        <div class="glass card">
+          <h2>⚡ Zero-Code Live Settings</h2>
+          <p style="font-size:0.8rem;color:var(--muted);margin-bottom:12px;">Changes apply immediately across all redirect pages without editing GitHub files.</p>
+
+          <label style="font-size:0.78rem;color:var(--muted);">Loot Channel / Affiliate Promo Link</label>
+          <input type="url" id="cfgLoot" placeholder="https://t.me/AmazonFlipkartLootAlert" />
+
+          <label style="font-size:0.78rem;color:var(--muted);">Movie Channel Promo Link</label>
+          <input type="url" id="cfgMovie" placeholder="https://t.me/PrimeMovieHub_Official" />
+
+          <label style="font-size:0.78rem;color:var(--muted);">Redirect Countdown Timer (Per Step)</label>
+          <select id="cfgTimer">
+            <option value="3">3 Seconds per step</option>
+            <option value="5" selected>5 Seconds per step (Recommended)</option>
+            <option value="8">8 Seconds per step</option>
+          </select>
+
+          <div class="row-2">
+            <input type="text" id="cfgMonetagSrc" placeholder="Monetag Script URL (optional)" />
+            <input type="text" id="cfgMonetagZone" placeholder="Monetag Zone ID (optional)" />
+          </div>
+
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;color:#e2e8f0;margin-bottom:14px;cursor:pointer;">
+            <input type="checkbox" id="cfgMonetagOn" style="width:auto;margin:0;" />
+            Enable Monetag Auto-Ads Across All Pages
+          </label>
+
+          <button type="button" class="btn-neon" style="background:linear-gradient(135deg,#22c55e,#16a34a);" onclick="saveSettings()">Save Live Settings ✓</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: BUILT-IN ADS ADVISOR -->
+      <div id="viewAdvisor" style="display:none;">
+        <div class="glass card">
+          <h2>📊 Smart Ads & Revenue Advisor</h2>
+          <select id="advNiche" onchange="calcAdvisor()">
+            <option value="deals">Loot Deals & Affiliate Links</option>
+            <option value="movies">Movies & Telegram File Links</option>
+          </select>
+          <input type="range" id="advViews" min="500" max="100000" step="500" value="5000" style="width:100%;accent-color:var(--cyan);margin:10px 0;" oninput="calcAdvisor()" />
+          <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--cyan);font-weight:700;margin-bottom:12px;">
+            <span>500/day</span>
+            <span id="advViewsLabel">5,000 clicks / day</span>
+            <span>100K/day</span>
+          </div>
+          <div style="background:rgba(0,240,255,0.08);border:1px solid rgba(0,240,255,0.3);border-radius:14px;padding:14px;">
+            <div style="font-size:0.72rem;color:var(--muted);">ESTIMATED MONTHLY REVENUE</div>
+            <div style="font-size:1.6rem;font-weight:900;color:var(--green);margin:4px 0;" id="advEarn">₹4,500 – ₹10,500</div>
+            <div style="font-size:0.8rem;color:#cbd5e1;" id="advTip"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR & EDIT MODAL -->
+  <div class="modal-bg" id="modalBg" onclick="if(event.target===this) closeModal()">
+    <div class="glass modal-card" id="modalContent"></div>
+  </div>
+
+  <script>
+    const API_URL = "https://primeking-api.bhatkaratharva5.workers.dev";
+    let allLinks = [];
+    let currentCategory = "ALL";
+
+    const getPin = () => localStorage.getItem("primeking_pin") || "";
+
+    function showErr(msg) {
+      const el = document.getElementById("loginErr");
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+
+    function switchTab(tab) {
+      ["links", "settings", "advisor"].forEach(t => {
+        document.getElementById("view" + t.charAt(0).toUpperCase() + t.slice(1)).style.display = t === tab ? "block" : "none";
+        document.getElementById("tab" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
+      });
+      if (tab === "advisor") calcAdvisor();
+    }
+
+    function setFilter(cat, el) {
+      currentCategory = cat;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      el.classList.add("active");
+      renderLinks();
+    }
+
+    async function unlockDashboard() {
+      const pin = document.getElementById("pinInput").value.trim();
+      if (!pin) return showErr("Please enter your Admin PIN.");
+      const btn = document.getElementById("unlockBtn");
+      btn.textContent = "Verifying...";
+      btn.disabled = true;
+      localStorage.setItem("primeking_pin", pin);
+      await loadDashboard();
+      btn.textContent = "Unlock Studio →";
+      btn.disabled = false;
+    }
+
+    document.getElementById("unlockBtn").addEventListener("click", unlockDashboard);
+    document.getElementById("pinInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlockDashboard();
+    });
+
+    document.getElementById("lockBtn").addEventListener("click", () => {
+      localStorage.removeItem("primeking_pin");
+      location.reload();
+    });
+
+    async function loadSettings() {
+      try {
+        const res = await fetch(`${API_URL}/api/settings`);
+        const cfg = await res.json();
+        document.getElementById("cfgLoot").value = cfg.lootUrl || "";
+        document.getElementById("cfgMovie").value = cfg.movieUrl || "";
+        document.getElementById("cfgTimer").value = cfg.timerSec || 5;
+        document.getElementById("cfgMonetagSrc").value = cfg.monetagSrc || "";
+        document.getElementById("cfgMonetagZone").value = cfg.monetagZone || "";
+        document.getElementById("cfgMonetagOn").checked = !!cfg.monetagEnabled;
+      } catch (e) {}
+    }
+
+    async function saveSettings() {
+      const payload = {
+        lootUrl: document.getElementById("cfgLoot").value.trim(),
+        movieUrl: document.getElementById("cfgMovie").value.trim(),
+        timerSec: Number(document.getElementById("cfgTimer").value) || 5,
+        monetagSrc: document.getElementById("cfgMonetagSrc").value.trim(),
+        monetagZone: document.getElementById("cfgMonetagZone").value.trim(),
+        monetagEnabled: document.getElementById("cfgMonetagOn").checked
+      };
+      const res = await fetch(`${API_URL}/api/settings`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Admin-Pin": getPin() },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) alert("✅ Settings saved! Active live across your entire site.");
+    }
+
+    async function loadDashboard() {
+      const pin = getPin();
+      if (!pin) return;
+      try {
+        const res = await fetch(`${API_URL}/api/list`, { headers: { "X-Admin-Pin": pin } });
+        if (res.status === 401) {
+          localStorage.removeItem("primeking_pin");
+          return showErr("❌ Wrong Admin PIN!");
+        }
+        if (!res.ok) {
+          return showErr(`❌ Worker Error (${res.status}). Check KV Binding PRIMEKING_LINKS.`);
+        }
+        const data = await res.json();
+        document.getElementById("loginErr").style.display = "none";
+        document.getElementById("loginView").style.display = "none";
+        document.getElementById("dashboardView").style.display = "block";
+
+        document.getElementById("statLinks").textContent = data.totalLinks;
+        document.getElementById("statActive").textContent = data.activeLinks;
+        document.getElementById("statClicks").textContent = data.totalClicks;
+
+        if (data.topLink && data.topLink.clicks > 0) {
+          document.getElementById("topLinkBox").style.display = "flex";
+          document.getElementById("topLinkTitle").textContent = data.topLink.title;
+          document.getElementById("topLinkClicks").textContent = `👆 ${data.topLink.clicks} clicks`;
+        }
+
+        allLinks = data.links || [];
+        renderLinks();
+        await loadSettings();
+      } catch (e) {
+        showErr("❌ Cannot connect to Worker API. Check Worker deployment.");
+      }
+    }
+
+    document.getElementById("createBtn").addEventListener("click", async () => {
+      const target = document.getElementById("targetUrl").value.trim();
+      const title = document.getElementById("linkTitle").value.trim();
+      const alias = document.getElementById("customAlias").value.trim();
+      const category = document.getElementById("linkCategory").value;
+      const expiresInHours = document.getElementById("linkExpiry").value;
+           <option value="Deals">🔥 Loot Deals</option>
               <option value="Movies">🎬 Movies / Series</option>
               <option value="General">⚡ General / File</option>
             </select>
