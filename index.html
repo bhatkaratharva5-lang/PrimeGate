@@ -4,43 +4,425 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="clckd" content="c5d367c9c7f19dcbefab66a7c2ec87e8" />
-  <title>PrimeGate — Verification Portal</title>
+  <title>PrimeKing Link • Pro Liquid Dashboard</title>
   <style>
-    body { margin: 0; font-family: system-ui, sans-serif; background: #0b0f19; color: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; text-align: center; padding: 16px; }
-    .card { background: #131a2a; border: 1px solid #1e293b; border-radius: 16px; padding: 28px 20px; max-width: 420px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-    h1 { font-size: 1.4rem; margin-bottom: 8px; color: #38bdf8; }
-    p { color: #94a3b8; font-size: 0.95rem; line-height: 1.5; }
-    .btn { display: inline-block; margin-top: 18px; background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; padding: 13px 26px; border-radius: 10px; font-weight: 600; border: none; cursor: pointer; width: 100%; font-size: 1rem; }
-    .tg-btn { display: block; box-sizing: border-box; margin-top: 12px; background: #1e293b; border: 1px solid #38bdf8; color: #38bdf8; padding: 11px 16px; border-radius: 10px; font-weight: 600; text-decoration: none; font-size: 0.92rem; }
-    .footer-link { display: inline-block; margin-top: 16px; font-size: 0.82rem; color: #64748b; text-decoration: none; }
+    :root {
+      --bg: #030406;
+      --glass: rgba(14, 18, 28, 0.68);
+      --glass-border: rgba(0, 240, 255, 0.22);
+      --cyan: #00f0ff;
+      --purple: #a855f7;
+      --green: #22c55e;
+      --red: #f43f5e;
+      --amber: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(0, 240, 255, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(168, 85, 247, 0.14), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(34, 197, 94, 0.08), transparent 40%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px 14px 40px;
+    }
+    .container { max-width: 640px; margin: 0 auto; }
+
+    /* Liquid Glass Card */
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Login Lock Screen */
+    .login-box { max-width: 390px; margin: 70px auto; padding: 32px 24px; text-align: center; }
+    .brand-glow {
+      font-size: 1.65rem; font-weight: 900; letter-spacing: -0.5px;
+      background: linear-gradient(90deg, var(--cyan), #c084fc);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+    .login-box p { color: var(--muted); font-size: 0.85rem; margin-bottom: 20px; }
+
+    /* Top Bar & Section Tabs */
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--muted); padding: 7px 13px; border-radius: 999px; font-size: 0.78rem;
+      font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      background: rgba(10, 13, 20, 0.8); padding: 6px; border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 16px;
+    }
+    .tab {
+      padding: 9px 6px; border: none; border-radius: 10px; background: transparent;
+      color: var(--muted); font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: 0.2s;
+    }
+    .tab.active {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(168, 85, 247, 0.2));
+      color: #fff; border: 1px solid rgba(0, 240, 255, 0.4);
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+    }
+
+    /* Stats Row */
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .stat-card { padding: 14px 12px; border-radius: 16px; }
+    .stat-label { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-val { font-size: 1.45rem; font-weight: 900; color: var(--cyan); margin-top: 4px; }
+    .top-banner {
+      padding: 11px 14px; border-radius: 14px; margin-bottom: 16px;
+      background: linear-gradient(90deg, rgba(0, 240, 255, 0.1), rgba(168, 85, 247, 0.12));
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem;
+    }
+
+    /* Form Controls */
+    .card { padding: 18px; margin-bottom: 16px; }
+    .card h2 { font-size: 1rem; margin-bottom: 12px; color: #fff; display: flex; align-items: center; gap: 6px; }
+    input[type="text"], input[type="url"], input[type="password"], select {
+      width: 100%; padding: 11px 12px; border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(5, 7, 12, 0.85);
+      color: #fff; font-size: 0.88rem; margin-bottom: 10px;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 12px rgba(0, 240, 255, 0.2); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-neon {
+      width: 100%; padding: 12px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, var(--cyan), #38bdf8);
+      color: #030406; font-weight: 900; font-size: 0.92rem; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0, 240, 255, 0.3);
+    }
+
+    /* Filter Chips */
+    .chips { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; padding-bottom: 2px; }
+    .chip {
+      padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--muted); cursor: pointer; white-space: nowrap;
+    }
+    .chip.active { background: rgba(0, 240, 255, 0.18); border-color: var(--cyan); color: var(--cyan); }
+
+    /* Link Items */
+    .link-item {
+      background: rgba(6, 8, 14, 0.8); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px; padding: 14px; margin-top: 10px;
+    }
+    .link-item.paused { opacity: 0.62; border-color: rgba(245, 158, 11, 0.35); }
+    .link-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .link-title { font-weight: 700; font-size: 0.92rem; color: #f8fafc; }
+    .badges { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
+    .tag {
+      font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 6px;
+      background: rgba(168, 85, 247, 0.18); color: #d8b4fe;
+    }
+    .tag.live { background: rgba(34, 197, 94, 0.16); color: var(--green); }
+    .tag.off { background: rgba(245, 158, 11, 0.18); color: var(--amber); }
+    .tag.exp { background: rgba(244, 63, 94, 0.18); color: var(--red); }
+    .click-pill {
+      background: rgba(0, 240, 255, 0.14); color: var(--cyan);
+      font-size: 0.76rem; font-weight: 800; padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .short-href {
+      display: block; color: var(--cyan); font-size: 0.85rem; font-weight: 700;
+      margin: 7px 0 3px; word-break: break-all; text-decoration: none;
+    }
+    .orig-url { font-size: 0.74rem; color: #64748b; word-break: break-all; margin-bottom: 10px; }
+    .actions { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .act-btn {
+      padding: 7px 4px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.05); color: #e2e8f0;
+      font-size: 0.72rem; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .act-btn.del { color: var(--red); background: rgba(244, 63, 94, 0.12); }
+
+    /* Modal */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: rgba(2, 3, 6, 0.88); backdrop-filter: blur(12px);
+      align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-card { max-width: 380px; width: 100%; padding: 24px; text-align: center; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>PrimeGate — Link Verification</h1>
-    <p>Complete 3 quick verification steps (approx. 20 seconds) to unlock your destination link.</p>
-    <button class="btn" onclick="startVerification()">Start Verification (Step 1/3)</button>
-    <a href="https://t.me/PrimeXNetworkOfficial" target="_blank" rel="noopener noreferrer" class="tg-btn">Join Official Telegram Channel</a>
-    <a href="stats.html" class="footer-link">Uploader Earnings Dashboard →</a>
+  <div class="container">
+    <!-- PIN LOCK SCREEN -->
+    <div id="loginView" class="glass login-box">
+      <div class="brand-glow">👑 PrimeKing Link</div>
+      <p>URLKing & LiteShort Pro Engine • Enter PIN</p>
+      <input type="password" id="pinInput" placeholder="Admin PIN" />
+      <button class="btn-neon" onclick="unlockDashboard()">Unlock Studio →</button>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <div id="dashboardView" style="display:none;">
+      <div class="topbar">
+        <div class="brand-glow" style="font-size:1.35rem;margin:0;">👑 PrimeKing Pro</div>
+        <div style="display:flex;gap:8px;">
+          <a class="pill-btn" href="https://t.me/AmazonFlipkartLootAlert" target="_blank">🔥 Loot</a>
+          <a class="pill-btn" href="https://t.me/PrimeMovieHub_Official" target="_blank">🎬 Movies</a>
+          <button class="pill-btn" onclick="logout()">🔒</button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="glass stat-card">
+          <div class="stat-label">Total Links</div>
+          <div class="stat-val" id="statLinks">0</div>
+        </div>
+        <div class="glass stat-card">
+          <div class="stat-label">Active Links</div>
+          <div class="stat-val" id="statActive" style="color:var(--purple);">0</div>
+        </div>
+        <div class="glass stat-card">
+          <div class="stat-label">Total Clicks</div>
+          <div class="stat-val" id="statClicks" style="color:var(--green);">0</div>
+        </div>
+      </div>
+
+      <div class="top-banner" id="topLinkBox" style="display:none;">
+        <span>🏆 Top Link: <strong id="topLinkTitle" style="color:#fff;"></strong></span>
+        <span style="color:var(--cyan);font-weight:800;" id="topLinkClicks"></span>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="tabs">
+        <button class="tab active" id="tabLinks" onclick="switchTab('links')">🔗 Links & Create</button>
+        <button class="tab" id="tabSettings" onclick="switchTab('settings')">⚡ Live Settings</button>
+        <button class="tab" id="tabAdvisor" onclick="switchTab('advisor')">📊 Ads Advisor</button>
+      </div>
+
+      <!-- TAB 1: LINKS & CREATOR -->
+      <div id="viewLinks">
+        <div class="glass card">
+          <h2>➕ Create Smart Short Link</h2>
+          <input type="url" id="targetUrl" placeholder="Destination URL (https://...)" required />
+          <div class="row-2">
+            <input type="text" id="linkTitle" placeholder="Label (e.g. Pushpa 2 HD)" />
+            <input type="text" id="customAlias" placeholder="Custom Alias (e.g. pushpa2)" maxlength="24" />
+          </div>
+          <div class="row-2">
+            <select id="linkCategory">
+              <option value="Deals">🔥 Loot Deals</option>
+              <option value="Movies">🎬 Movies / Series</option>
+              <option value="General">⚡ General / File</option>
+            </select>
+            <select id="linkExpiry">
+              <option value="0">⏳ Expiry: Never</option>
+              <option value="1">⏳ Expire in 1 Hour</option>
+              <option value="24">⏳ Expire in 24 Hours</option>
+              <option value="168">⏳ Expire in 7 Days</option>
+            </select>
+          </div>
+          <input type="text" id="linkPassword" placeholder="Optional Visitor Password (leave blank for public)" />
+          <button class="btn-neon" id="createBtn" onclick="createLink()">Create & Copy Short Link</button>
+        </div>
+
+        <div class="glass card">
+          <h2>📋 Manage Links</h2>
+          <div class="chips">
+            <button class="chip active" onclick="setFilter('ALL', this)">All</button>
+            <button class="chip" onclick="setFilter('Deals', this)">🔥 Deals</button>
+            <button class="chip" onclick="setFilter('Movies', this)">🎬 Movies</button>
+            <button class="chip" onclick="setFilter('General', this)">⚡ General</button>
+          </div>
+          <input type="text" id="searchBox" placeholder="Search title, alias, or destination URL..." oninput="renderLinks()" />
+          <div id="linksContainer"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: ZERO-CODE LIVE SETTINGS -->
+      <div id="viewSettings" style="display:none;">
+        <div class="glass card">
+          <h2>⚡ Zero-Code Live Settings</h2>
+          <p style="font-size:0.8rem;color:var(--muted);margin-bottom:12px;">Changes apply immediately across all redirect pages without editing GitHub files.</p>
+
+          <label style="font-size:0.78rem;color:var(--muted);">Loot Channel / Affiliate Promo Link</label>
+          <input type="url" id="cfgLoot" placeholder="https://t.me/AmazonFlipkartLootAlert" />
+
+          <label style="font-size:0.78rem;color:var(--muted);">Movie Channel Promo Link</label>
+          <input type="url" id="cfgMovie" placeholder="https://t.me/PrimeMovieHub_Official" />
+
+          <label style="font-size:0.78rem;color:var(--muted);">Redirect Countdown Timer (Per Step)</label>
+          <select id="cfgTimer">
+            <option value="3">3 Seconds per step</option>
+            <option value="5" selected>5 Seconds per step (Recommended)</option>
+            <option value="8">8 Seconds per step</option>
+          </select>
+
+          <div class="row-2">
+            <input type="text" id="cfgMonetagSrc" placeholder="Monetag Script URL (optional)" />
+            <input type="text" id="cfgMonetagZone" placeholder="Monetag Zone ID (optional)" />
+          </div>
+
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;color:#e2e8f0;margin-bottom:14px;cursor:pointer;">
+            <input type="checkbox" id="cfgMonetagOn" style="width:auto;margin:0;" />
+            Enable Monetag Auto-Ads Across All Pages
+          </label>
+
+          <button class="btn-neon" style="background:linear-gradient(135deg,#22c55e,#16a34a);" onclick="saveSettings()">Save Live Settings ✓</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: BUILT-IN ADS ADVISOR -->
+      <div id="viewAdvisor" style="display:none;">
+        <div class="glass card">
+          <h2>📊 Smart Ads & Revenue Advisor</h2>
+          <select id="advNiche" onchange="calcAdvisor()">
+            <option value="deals">Loot Deals & Affiliate Links</option>
+            <option value="movies">Movies & Telegram File Links</option>
+          </select>
+          <input type="range" id="advViews" min="500" max="100000" step="500" value="5000" style="width:100%;accent-color:var(--cyan);margin:10px 0;" oninput="calcAdvisor()" />
+          <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--cyan);font-weight:700;margin-bottom:12px;">
+            <span>500/day</span>
+            <span id="advViewsLabel">5,000 clicks / day</span>
+            <span>100K/day</span>
+          </div>
+          <div style="background:rgba(0,240,255,0.08);border:1px solid rgba(0,240,255,0.3);border-radius:14px;padding:14px;">
+            <div style="font-size:0.72rem;color:var(--muted);">ESTIMATED MONTHLY REVENUE</div>
+            <div style="font-size:1.6rem;font-weight:900;color:var(--green);margin:4px 0;" id="advEarn">₹4,500 – ₹10,500</div>
+            <div style="font-size:0.8rem;color:#cbd5e1;" id="advTip"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR & EDIT MODAL -->
+  <div class="modal-bg" id="modalBg" onclick="if(event.target===this) closeModal()">
+    <div class="glass modal-card" id="modalContent"></div>
   </div>
 
   <script>
-    const params = new URLSearchParams(window.location.search);
-    const token = params.get("token") || params.get("start");
-    const uploader = params.get("u") || "admin";
+    const API_URL = "YOUR_WORKER_URL"; // e.g., https://primeking-api.yourname.workers.dev
+    let allLinks = [];
+    let currentCategory = "ALL";
 
-    function startVerification() {
-      if (!token) {
-        alert("Invalid or missing link! Please open the verification link directly from Telegram.");
-        return;
-      }
-      sessionStorage.setItem("pg_token", token);
-      sessionStorage.setItem("pg_uploader", uploader);
-      sessionStorage.setItem("pg_s1", "0");
-      sessionStorage.setItem("pg_s2", "0");
-      sessionStorage.setItem("pg_s3", "0");
-      window.location.href = "step1.html";
+    const getPin = () => localStorage.getItem("primeking_pin") || "";
+
+    function switchTab(tab) {
+      ["links", "settings", "advisor"].forEach(t => {
+        document.getElementById("view" + t.charAt(0).toUpperCase() + t.slice(1)).style.display = t === tab ? "block" : "none";
+        document.getElementById("tab" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
+      });
+      if (tab === "advisor") calcAdvisor();
     }
-  </script>
-</body>
-</html>
+
+    function setFilter(cat, el) {
+      currentCategory = cat;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      el.classList.add("active");
+      renderLinks();
+    }
+
+    async function unlockDashboard() {
+      const pin = document.getElementById("pinInput").value.trim();
+      if (!pin) return alert("Enter Admin PIN");
+      localStorage.setItem("primeking_pin", pin);
+      await loadDashboard();
+    }
+
+    function logout() {
+      localStorage.removeItem("primeking_pin");
+      location.reload();
+    }
+
+    async function loadSettings() {
+      try {
+        const res = await fetch(`${API_URL}/api/settings`);
+        const cfg = await res.json();
+        document.getElementById("cfgLoot").value = cfg.lootUrl || "";
+        document.getElementById("cfgMovie").value = cfg.movieUrl || "";
+        document.getElementById("cfgTimer").value = cfg.timerSec || 5;
+        document.getElementById("cfgMonetagSrc").value = cfg.monetagSrc || "";
+        document.getElementById("cfgMonetagZone").value = cfg.monetagZone || "";
+        document.getElementById("cfgMonetagOn").checked = !!cfg.monetagEnabled;
+      } catch (e) {}
+    }
+
+    async function saveSettings() {
+      const payload = {
+        lootUrl: document.getElementById("cfgLoot").value.trim(),
+        movieUrl: document.getElementById("cfgMovie").value.trim(),
+        timerSec: Number(document.getElementById("cfgTimer").value) || 5,
+        monetagSrc: document.getElementById("cfgMonetagSrc").value.trim(),
+        monetagZone: document.getElementById("cfgMonetagZone").value.trim(),
+        monetagEnabled: document.getElementById("cfgMonetagOn").checked
+      };
+      const res = await fetch(`${API_URL}/api/settings`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Admin-Pin": getPin() },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) alert("✅ Settings saved! Active live across your entire site.");
+    }
+
+    async function loadDashboard() {
+      const pin = getPin();
+      if (!pin) return;
+      try {
+        const res = await fetch(`${API_URL}/api/list`, { headers: { "X-Admin-Pin": pin } });
+        if (res.status === 401) {
+          localStorage.removeItem("primeking_pin");
+          return alert("Wrong Admin PIN!");
+        }
+        const data = await res.json();
+        document.getElementById("loginView").style.display = "none";
+        document.getElementById("dashboardView").style.display = "block";
+
+        document.getElementById("statLinks").textContent = data.totalLinks;
+        document.getElementById("statActive").textContent = data.activeLinks;
+        document.getElementById("statClicks").textContent = data.totalClicks;
+
+        if (data.topLink && data.topLink.clicks > 0) {
+          document.getElementById("topLinkBox").style.display = "flex";
+          document.getElementById("topLinkTitle").textContent = data.topLink.title;
+          document.getElementById("topLinkClicks").textContent = `👆 ${data.topLink.clicks} clicks`;
+        }
+
+        allLinks = data.links || [];
+        renderLinks();
+        await loadSettings();
+      } catch (e) {
+        alert("Cannot reach Worker API. Check API_URL.");
+      }
+    }
+
+    async function createLink() {
+      const target = document.getElementById("targetUrl").value.trim();
+      const title = document.getElementById("linkTitle").value.trim();
+      const alias = document.getElementById("customAlias").value.trim();
+      const category = document.getElementById("linkCategory").value;
+      const expiresInHours = document.getElementById("linkExpiry").value;
+      const password = document.getElementById("linkPassword").value.trim();
+      const btn = document.getElementById("createBtn");
+
+      if (!target || !target.startsWith("http")) return alert("Enter a valid URL (https://...)");
+      btn.textContent = "Generating...";
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(`${API_URL}/api/shorten`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Admin-Pin": getPin() },
+          body: JSON.stringify({ target, alias, title, category, expiresInHours, password })
+        });
+        const data = await res.json();
+        if (data.error) return alert(data.error);
+
+        const shortUrl = `${window.location.origin}/step1.html?id=${data.id}`;
+        navigator.clipboard.writeText(shortUrl);
+        alert(`✅ Short Link Created & Copied:\n${shortUrl}`);
+        document.getElementById("targetUrl").value = "";
+        document.getElementById("linkTitle").value = "";
+        
