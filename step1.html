@@ -5,62 +5,142 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Step 1 of 2 • PrimeKing Link</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    :root { --cyan:#00f0ff; --purple:#a855f7; --green:#22c55e; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; }
     body {
-      background: #030406;
-      background-image: radial-gradient(circle at 20% 20%, rgba(0, 240, 255, 0.14), transparent 40%),
-                        radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.14), transparent 40%);
-      color: #f8fafc; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px;
+      background:#030406; color:#f8fafc; min-height:100vh; padding:16px 14px 50px;
+      background-image:radial-gradient(circle at 15% 10%,rgba(0,240,255,.12),transparent 35%),
+                       radial-gradient(circle at 85% 30%,rgba(168,85,247,.12),transparent 40%);
+      line-height:1.65;
     }
+    .wrap { max-width:640px; margin:0 auto; }
     .glass {
-      max-width: 440px; width: 100%; text-align: center;
-      background: rgba(14, 18, 28, 0.72); backdrop-filter: blur(20px);
-      border: 1px solid rgba(0, 240, 255, 0.28); border-radius: 24px; padding: 30px 22px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+      background:rgba(14,18,28,.78); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+      border:1px solid rgba(0,240,255,.26); border-radius:20px; padding:22px 18px; margin-bottom:16px;
+      box-shadow:0 12px 32px rgba(0,0,0,.6);
     }
+    .center { text-align:center; }
     .badge {
-      display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.8px;
-      padding: 5px 12px; border-radius: 999px;
-      background: rgba(0, 240, 255, 0.14); color: #00f0ff; margin-bottom: 12px;
+      display:inline-block; font-size:.72rem; font-weight:800; letter-spacing:.8px;
+      padding:5px 12px; border-radius:999px; background:rgba(0,240,255,.14); color:var(--cyan); margin-bottom:10px;
     }
-    h2 {
-      font-size: 1.45rem; font-weight: 900;
-      background: linear-gradient(90deg, #00f0ff, #c084fc);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px;
+    .brand {
+      font-size:1.45rem; font-weight:900;
+      background:linear-gradient(90deg,var(--cyan),#c084fc);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:6px;
     }
-    p.sub { color: #94a3b8; font-size: 0.88rem; margin-bottom: 18px; }
     .ring {
-      width: 82px; height: 82px; border-radius: 50%; margin: 16px auto;
-      border: 3px solid #00f0ff; display: flex; align-items: center; justify-content: center;
-      font-size: 1.8rem; font-weight: 900; color: #00f0ff;
-      box-shadow: 0 0 24px rgba(0, 240, 255, 0.25);
+      width:74px; height:74px; border-radius:50%; margin:14px auto;
+      border:3px solid var(--cyan); display:flex; align-items:center; justify-content:center;
+      font-size:1.7rem; font-weight:900; color:var(--cyan);
+      box-shadow:0 0 22px rgba(0,240,255,.25);
     }
+    .scroll-hint { font-size:.86rem; color:#86efac; font-weight:700; display:none; margin-top:6px; }
+
+    /* Channel Banner Card */
+    .tg-banner {
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:15px 16px; border-radius:16px; text-decoration:none; color:#fff; margin:16px 0;
+      background:linear-gradient(135deg,#0c1220,#161c2e);
+      border:1px solid rgba(0,240,255,.4); box-shadow:0 6px 24px rgba(0,0,0,.5);
+    }
+    .tg-banner.purple { border-color:rgba(168,85,247,.5); background:linear-gradient(135deg,#130d21,#1d1433); }
+    .tg-tag {
+      display:inline-block; font-size:.66rem; font-weight:800; letter-spacing:.6px;
+      padding:2px 8px; border-radius:6px; background:rgba(0,240,255,.16); color:var(--cyan); margin-bottom:4px;
+    }
+    .tg-banner.purple .tg-tag { background:rgba(168,85,247,.22); color:#d8b4fe; }
+    .tg-title { font-size:.94rem; font-weight:800; line-height:1.3; }
+    .tg-sub { font-size:.76rem; color:var(--muted); margin-top:2px; }
+    .tg-cta {
+      background:var(--cyan); color:#030406; font-weight:900; font-size:.78rem;
+      padding:9px 13px; border-radius:10px; white-space:nowrap;
+    }
+    .tg-banner.purple .tg-cta { background:var(--purple); color:#fff; }
+
+    /* Article Styling */
+    .article h1 { font-size:1.3rem; color:#fff; margin-bottom:10px; line-height:1.35; }
+    .article h3 { font-size:1.02rem; color:var(--cyan); margin:18px 0 8px; }
+    .article p { font-size:.9rem; color:#cbd5e1; margin-bottom:12px; }
+    .article ul { padding-left:18px; margin-bottom:14px; color:#cbd5e1; font-size:.9rem; }
+    .article li { margin-bottom:7px; }
+
     .btn {
-      width: 100%; padding: 14px; border: none; border-radius: 14px;
-      background: linear-gradient(135deg, #00f0ff, #38bdf8);
-      color: #030406; font-weight: 900; font-size: 0.98rem; cursor: pointer; margin-top: 10px;
+      width:100%; padding:15px; border:none; border-radius:14px;
+      background:linear-gradient(135deg,var(--cyan),#38bdf8);
+      color:#030406; font-weight:900; font-size:1rem; cursor:pointer; margin-top:8px;
     }
-    .btn:disabled { background: rgba(255, 255, 255, 0.08); color: #64748b; cursor: not-allowed; }
-    .tg-row { display: flex; gap: 8px; margin-top: 16px; }
-    .tg-pill {
-      flex: 1; padding: 10px 8px; border-radius: 12px; text-decoration: none;
-      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #e2e8f0; font-size: 0.78rem; font-weight: 700;
-    }
+    .btn:disabled { background:rgba(255,255,255,.08); color:#64748b; cursor:not-allowed; }
   </style>
 </head>
 <body>
-  <div class="glass">
-    <span class="badge">STEP 1 OF 2 • SECURITY VERIFICATION</span>
-    <h2>👑 PrimeKing Link</h2>
-    <p class="sub" id="statusText">Verifying session... Please wait for the countdown.</p>
+  <div class="wrap">
+    <!-- TOP TIMER CARD -->
+    <div class="glass center">
+      <span class="badge">STEP 1 OF 2 • SECURITY VERIFICATION</span>
+      <div class="brand">👑 PrimeKing Link</div>
+      <p style="color:var(--muted);font-size:.86rem;" id="statusText">Verifying your link... Please wait.</p>
+      <div class="ring" id="timerRing">5</div>
+      <div class="scroll-hint" id="scrollHint">✅ Verified! Scroll down to the bottom and tap Continue ↓</div>
+    </div>
 
-    <div class="ring" id="timerRing">5</div>
-    <button type="button" id="nextBtn" class="btn" disabled>Please wait...</button>
+    <!-- CHANNEL BANNER 1 (LOOT DEALS) -->
+    <a class="tg-banner loot-link" href="https://t.me/AmazonFlipkartLootAlert" target="_blank" rel="noopener">
+      <div>
+        <span class="tg-tag">🔥 LIVE LOOT ALERTS</span>
+        <div class="tg-title">Amazon & Flipkart Price Bugs (Up to 90% OFF)</div>
+        <div class="tg-sub">₹1 & ₹99 Flash Deals • Join @AmazonFlipkartLootAlert</div>
+      </div>
+      <div class="tg-cta">Join Free →</div>
+    </a>
 
-    <div class="tg-row">
-      <a class="tg-pill" href="https://t.me/AmazonFlipkartLootAlert" target="_blank" rel="noopener">🔥 Loot Alerts</a>
-      <a class="tg-pill" href="https://t.me/PrimeMovieHub_Official" target="_blank" rel="noopener">🎬 PrimeMovieHub</a>
+    <!-- BIG ARTICLE 1 -->
+    <article class="glass article">
+      <h1>Smart Online Shopping & Link Safety Guide (2026 Edition)</h1>
+      <p>
+        Shopping online and downloading digital resources has become faster than ever, but knowing how to spot genuine price drops and verify safe links can save you both time and money. Every day, major e-commerce platforms update thousands of product prices automatically using dynamic algorithms, creating short windows where high-demand electronics, accessories, and everyday essentials drop well below their regular retail value.
+      </p>
+
+      <h3>1. How Flash Price Drops Actually Work</h3>
+      <p>
+        Online marketplaces adjust pricing based on inventory levels, regional warehouse stock, and sudden competitor discounts. When a seller clears remaining stock or applies a stackable coupon by mistake, the discount can last anywhere from five minutes to two hours. Tracking verified deal alerts helps you catch these drops before the price resets.
+      </p>
+      <ul>
+        <li><strong>Check Price History:</strong> Always compare the current offer against the 30-day average price so you know whether a "70% OFF" tag is genuine.</li>
+        <li><strong>Stack Bank & Coupon Offers:</strong> Many lightning deals allow an extra instant discount when paired with eligible UPI or card offers at checkout.</li>
+        <li><strong>Verify Seller Ratings:</strong> Stick to fulfilled or top-rated sellers with clear return policies, especially for gadgets, earbuds, and chargers.</li>
+      </ul>
+
+      <!-- CHANNEL BANNER 2 (MOVIES) -->
+      <a class="tg-banner purple movie-link" href="https://t.me/PrimeMovieHub_Official" target="_blank" rel="noopener">
+        <div>
+          <span class="tg-tag">🎬 PRIME MOVIES</span>
+          <div class="tg-title">Latest HD Movies, South Dubbed & Web Series</div>
+          <div class="tg-sub">Fast Direct Telegram Files • @PrimeMovieHub_Official</div>
+        </div>
+        <div class="tg-cta">Watch Now →</div>
+      </a>
+
+      <h3>2. Keeping Your Device Safe When Opening Shared Links</h3>
+      <p>
+        Before opening any external link or downloading a file on your smartphone, taking a few basic precautions keeps your browser fast and your personal data protected. Modern mobile browsers already block most harmful domains, yet good habits make an even bigger difference.
+      </p>
+      <ul>
+        <li><strong>Use Updated Browsers:</strong> Keep Chrome or your preferred mobile browser updated so built-in Safe Browsing filters stay active.</li>
+        <li><strong>Never Enter Unnecessary Personal Details:</strong> Legitimate download portals and deal pages will never ask for your banking PIN, OTP, or account passwords.</li>
+        <li><strong>Close Suspicious Popups Immediately:</strong> If a third-party page claims your phone has a virus or asks you to install an unknown APK, close the tab right away.</li>
+      </ul>
+
+      <h3>3. Why Multi-Step Link Verification Exists</h3>
+      <p>
+        Automated bots constantly scrape public links, overload servers, and break shared download links. A quick two-step human verification confirms that a real visitor is accessing the destination URL, keeping links alive longer and ensuring fast, reliable redirects for everyone in the community.
+      </p>
+    </article>
+
+    <!-- BOTTOM CONTINUE CARD -->
+    <div class="glass center" id="continueBox">
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:8px;">Ready for the final step?</p>
+      <button type="button" id="nextBtn" class="btn" disabled>Please wait...</button>
     </div>
   </div>
 
@@ -70,23 +150,26 @@
     const ring = document.getElementById("timerRing");
     const btn = document.getElementById("nextBtn");
     const statusText = document.getElementById("statusText");
+    const scrollHint = document.getElementById("scrollHint");
 
     async function initStep1() {
-      if (!id) {
-        statusText.textContent = "❌ Invalid or missing short link.";
-        ring.style.display = "none";
-        btn.style.display = "none";
-        return;
-      }
-
       let sec = 5;
       try {
         const res = await fetch(`${API_URL}/api/settings`);
         if (res.ok) {
           const cfg = await res.json();
           if (cfg.timerSec) sec = Number(cfg.timerSec);
+          if (cfg.lootUrl) document.querySelectorAll(".loot-link").forEach(a => a.href = cfg.lootUrl);
+          if (cfg.movieUrl) document.querySelectorAll(".movie-link").forEach(a => a.href = cfg.movieUrl);
         }
       } catch (e) {}
+
+      if (!id) {
+        statusText.textContent = "❌ Invalid or missing short link.";
+        ring.style.display = "none";
+        btn.style.display = "none";
+        return;
+      }
 
       ring.textContent = sec;
       btn.textContent = `Please wait ${sec}s...`;
@@ -99,9 +182,10 @@
         } else {
           clearInterval(timer);
           ring.textContent = "✓";
-          statusText.textContent = "✅ Security check passed! Tap below to continue.";
+          statusText.textContent = "Step 1 complete!";
+          scrollHint.style.display = "block";
           btn.disabled = false;
-          btn.textContent = "Continue to Final Step (2/2) →";
+          btn.textContent = "Continue to Step 2 (2/2) →";
           btn.onclick = () => {
             sessionStorage.setItem("pk_s1", "1");
             window.location.href = `step2.html?id=${encodeURIComponent(id)}`;
@@ -114,4 +198,5 @@
   </script>
   <script src="my-ads.js"></script>
 </body>
-</html>
+  </html>
+  
