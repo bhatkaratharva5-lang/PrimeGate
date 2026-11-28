@@ -62,11 +62,11 @@
 
     <div id="pwBox" style="display:none;margin:14px 0;">
       <input type="password" id="visitorPw" placeholder="Enter Link Password" />
-      <button class="btn" onclick="submitPassword()">Unlock Protected Link 🔓</button>
+      <button type="button" class="btn" onclick="submitPassword()">Unlock Protected Link 🔓</button>
     </div>
 
     <div class="ring" id="timerRing">5</div>
-    <button id="finalBtn" class="btn" disabled>Please wait...</button>
+    <button type="button" id="finalBtn" class="btn" disabled>Please wait...</button>
 
     <div class="tg-row">
       <a class="tg-pill" href="https://t.me/AmazonFlipkartLootAlert" target="_blank" rel="noopener">🔥 Loot Alerts</a>
@@ -75,7 +75,7 @@
   </div>
 
   <script>
-    const API_URL = "https://primeking-api.bhatkaratharva5.workers.dev/"; // Same Worker URL
+    const API_URL = "https://primeking-api.bhatkaratharva5.workers.dev";
     const id = new URLSearchParams(window.location.search).get("id");
     const ring = document.getElementById("timerRing");
     const btn = document.getElementById("finalBtn");
